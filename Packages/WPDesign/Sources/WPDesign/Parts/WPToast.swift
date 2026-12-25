@@ -78,14 +78,8 @@ private struct WPToastModifier: ViewModifier {
 /// The look of a toast, without its clock.
 struct WPToastView: View {
     @Environment(\.dynamicTypeSize) private var textSize
-    private let toast: WPToast
-    private let onUndo: () -> Void
-
-    // Written out because the private environment value would hide the synthesised one from other files.
-    init(toast: WPToast, onUndo: @escaping () -> Void) {
-        self.toast = toast
-        self.onUndo = onUndo
-    }
+    let toast: WPToast
+    let onUndo: () -> Void
 
     var body: some View {
         let layout = textSize.isAccessibilitySize

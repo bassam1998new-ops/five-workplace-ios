@@ -221,11 +221,11 @@ private struct WPDeckLock {
 
 /// Takes the size of the front card (the last one) and gives it to those behind, so that they peek evenly.
 private struct WPDeckLayout: Layout {
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
         subviews.last?.sizeThatFits(ProposedViewSize(width: proposal.width, height: nil)) ?? .zero
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+    func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
         for subview in subviews {
             subview.place(
                 at: CGPoint(x: bounds.midX, y: bounds.maxY),

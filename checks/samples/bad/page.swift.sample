@@ -1,0 +1,6 @@
+Text(name).foregroundStyle(Color(red: 1, green: 0, blue: 0))
+Text(name).foregroundStyle(.red)
+Text(name).font(.title)
+VStack(spacing: 12) { row }
+row.padding(.top, 7)
+row.frame(minHeight: 44)

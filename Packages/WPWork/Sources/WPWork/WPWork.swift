@@ -1,4 +1,4 @@
-/// The Work tab.
-///
-/// Holds views and their view models only.
+// The Work tab.
+//
+// Holds views and their view models only.
 import WPDesign

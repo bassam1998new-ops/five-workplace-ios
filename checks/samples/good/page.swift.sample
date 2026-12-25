@@ -1,0 +1,9 @@
+// Cleared first, so that the undo action can show a toast of its own.
+let link = "https://example.com" // The owner's own address, never changed by a release.
+Text(verbatim: name)
+    .wpText(.body)
+    .foregroundStyle(WPColor.ink.color)
+    .padding(.top, WPSpace.small)
+    .frame(minHeight: WPSize.touch)
+VStack(spacing: 0) { row }
+    .disabled(true)

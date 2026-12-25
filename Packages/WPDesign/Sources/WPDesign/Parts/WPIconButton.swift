@@ -33,7 +33,7 @@ public struct WPIconButton: View {
         Button(action: action) {
             icon
                 .overlay(alignment: .topTrailing) {
-                    WPBadge(count: badge)
+                    WPBadge(number: badge)
                 }
         }
         .buttonStyle(WPPressStyle())
@@ -69,11 +69,11 @@ public struct WPIconButton: View {
 
 /// A small red number. Shows nothing at zero, and "99+" above 99.
 struct WPBadge: View {
-    let count: Int
+    let number: Int
 
     var body: some View {
-        if count > 0 {
-            Text(verbatim: count > 99 ? "99+" : "\(count)")
+        if number > 0 {
+            Text(verbatim: number > 99 ? "99+" : "\(number)")
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(WPColor.onDanger.color)
                 .padding(.horizontal, 5)

@@ -43,7 +43,6 @@ private struct WPBarBackground<Surface: InsettableShape>: ViewModifier {
     let shape: Surface
     let isInteractive: Bool
 
-    @ViewBuilder
     func body(content: Content) -> some View {
         switch fill {
         case .glass:

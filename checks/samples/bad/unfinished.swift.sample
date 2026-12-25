@@ -1,0 +1,6 @@
+// TODO: finish this
+func load() { fatalError("later") }
+let words = "Lorem ipsum"
+// This is not implemented
+@Test(.disabled("slow")) func opens() {}
+func testOpens() throws { throw XCTSkip("slow") }

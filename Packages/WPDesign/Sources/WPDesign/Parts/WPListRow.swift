@@ -56,6 +56,7 @@ public struct WPListRow<Leading: View, Trailing: View>: View {
                 .strikethrough(isDone)
                 .wpText(.bodyStrong)
                 .foregroundStyle(WPColor.ink.color)
+                .accessibilityValue(isDone ? Text("Done", bundle: .module) : Text(verbatim: ""))
             if let subtitle {
                 subtitle
                     .wpText(.secondary)

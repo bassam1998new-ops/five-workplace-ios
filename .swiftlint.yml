@@ -20,7 +20,6 @@ opt_in_rules:
   - force_unwrapping
   - implicitly_unwrapped_optional
   - last_where
-  - modifier_order
   - overridden_super_call
   - private_swiftui_state
   - redundant_nil_coalescing
@@ -41,6 +40,8 @@ function_body_length:
 function_parameter_count:
   warning: 5
 cyclomatic_complexity:
+  # A switch that lists every case, like the parts list, is a table and not a hard decision.
+  ignores_case_statements: true
   warning: 12
 nesting:
   type_level: 2

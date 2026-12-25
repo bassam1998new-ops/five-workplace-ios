@@ -83,6 +83,8 @@ public struct WPFace: View {
             .accessibilityAddTraits(.isImage)
             .accessibilityLabel(Text(verbatim: name))
             .accessibilityValue(statusWord)
+            // Without a name VoiceOver would stop here and say only "image".
+            .accessibilityHidden(name.isEmpty)
     }
 
     /// The first letters of the first and the last word of a name. Empty when the name has no letters.
@@ -98,7 +100,7 @@ public struct WPFace: View {
     }
 
     private nonisolated static func isArabic(_ letter: Character) -> Bool {
-        letter.unicodeScalars.contains { (0x0600...0x06FF).contains($0.value) }
+        letter.unicodeScalars.contains { (0x0600 ... 0x06FF).contains($0.value) }
     }
 
     @ViewBuilder
@@ -106,13 +108,13 @@ public struct WPFace: View {
         switch kind {
         case .person:
             initialsOrSymbol
-        case .agent(let image):
+        case let .agent(image):
             // The margin keeps the corners of a picture inside the circle.
             image
                 .resizable()
                 .scaledToFit()
                 .padding(size.diameter * 0.14)
-        case .room(let systemImage):
+        case let .room(systemImage):
             symbol(systemImage)
         }
     }

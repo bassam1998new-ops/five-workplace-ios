@@ -182,7 +182,7 @@ public struct WPBubble: View {
                 .wpText(.caption)
                 .foregroundStyle(WPColor.mutedInk.color)
                 .accessibilityHidden(true)
-        case .failed(let retry):
+        case let .failed(retry):
             failure(retry: retry)
         }
     }
@@ -204,7 +204,7 @@ public struct WPBubble: View {
 /// The direction of a text, taken from its first letter as the Unicode bidirectional rules do.
 enum WPTextDirection {
     /// Hebrew, Arabic and their neighbours, then their presentation forms.
-    private static let rightToLeft: [ClosedRange<UInt32>] = [0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF]
+    private static let rightToLeft: [ClosedRange<UInt32>] = [0x0590 ... 0x08FF, 0xFB1D ... 0xFDFF, 0xFE70 ... 0xFEFF]
 
     /// Nil for a text with no letters, for example only digits or emoji.
     static func of(_ text: String) -> LayoutDirection? {

@@ -8,7 +8,7 @@ public enum WPRingState: Equatable, Sendable {
     /// How much of the ring is drawn.
     var fraction: Double {
         switch self {
-        case .progress(let value): value.isNaN ? 0 : min(max(value, 0), 1)
+        case let .progress(value): value.isNaN ? 0 : min(max(value, 0), 1)
         case .needsYou: 1
         }
     }

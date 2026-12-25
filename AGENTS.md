@@ -1,0 +1,33 @@
+# Rules for the iPhone app of The Five Workplace
+
+The rules are in the web repo, `the-five-workplace`, which has the same owner as this one: its `AGENTS.md`, its Definition of Ready and Done (`docs/DEFINITION-OF-READY-AND-DONE.md`) and its phone plan (`docs/phone-apps.md`). Read them before any work. They hold here too, except for what this page says differently.
+
+## What differs here
+
+- **Issues** stay in the-five-workplace. A pull request title names the story and the issue with its repo, for example `WP-144: Add the ring (<owner>/the-five-workplace#168)`.
+- **Design**: the owner's iPhone prototype, given by the design lead. Never commit it or pictures of it. No screen is closed as "matching" before the owner says the design is final.
+- **Layers**: `WPDesign` knows no other package. `WPShell` and the tab packages know only `WPDesign`. A tab never imports another tab. The app target puts them together.
+- **Named values**: a page never types a colour, size or text style; it uses `WPColor`, `WPSpace`, `WPSize`, `WPCorner`, `wpText` and `WPMotion`. A part may keep its own measurements.
+- **System first**: lists, sheets, menus, switches, swipes and springs are the phone's own. Build one only when the phone has none that fits.
+- **iOS 17 is the lowest version.** Liquid Glass goes through `wpBarBackground`, which falls back by itself.
+- **Every part** has samples in `WPDesign/Gallery` for each state. The parts screen, the picture tests and the VoiceOver checks all read them.
+- **Text**: English and Arabic together, in the package's `Localizable.xcstrings`, read with `bundle: .module`. Text from people is `Text(verbatim:)`.
+- **No signing** key, certificate, profile or team id in this repo.
+
+## Checks
+
+| Check | What fails it | Run it yourself |
+| --- | --- | --- |
+| `rules` | Unfinished work, comments that do not say why, values typed in a page, missing Arabic or English | `python3 checks/test_rules.py && python3 checks/rules.py` |
+| `lint` | SwiftFormat, SwiftLint (strict) | `swiftformat --lint .` and `swiftlint lint --strict` |
+| `test` | The release build, unit tests, picture tests, screen tests | see [README.md](README.md) |
+| `secret-scan` | gitleaks finds a secret | |
+| `ios-gate` | Any of `rules`, `lint`, `test` is not green | |
+
+A picture test that fails is a change to look at, not a file to replace. Record new pictures only for a change you meant.
+
+## Dependencies
+
+| Package | Version | Why |
+| --- | --- | --- |
+| [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing) | 1.19.7, exact | Picture tests, named in story WP-144. Only the test target has it; the app ships nothing from outside. |
