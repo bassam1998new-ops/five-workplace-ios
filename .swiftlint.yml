@@ -1,0 +1,60 @@
+strict: true
+excluded:
+  - .build
+  - DerivedData
+  - build
+  - "**/.build"
+analyzer_rules: []
+opt_in_rules:
+  - accessibility_label_for_image
+  - array_init
+  - closure_spacing
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - discouraged_optional_boolean
+  - empty_count
+  - empty_string
+  - explicit_init
+  - fatal_error_message
+  - first_where
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - last_where
+  - modifier_order
+  - overridden_super_call
+  - private_swiftui_state
+  - redundant_nil_coalescing
+  - shorthand_optional_binding
+  - sorted_first_last
+  - unneeded_parentheses_in_closure_argument
+  - yoda_condition
+disabled_rules:
+  - trailing_comma
+  - opening_brace
+line_length:
+  warning: 120
+  ignores_urls: true
+file_length:
+  warning: 400
+function_body_length:
+  warning: 60
+function_parameter_count:
+  warning: 5
+cyclomatic_complexity:
+  warning: 12
+nesting:
+  type_level: 2
+identifier_name:
+  min_length: 2
+  excluded: [x, y, id]
+custom_rules:
+  no_print:
+    name: No printing
+    regex: '\b(print|debugPrint|dump|NSLog)\('
+    match_kinds: [identifier]
+    message: Printing is not a way to report anything in this app.
+  no_silent_try:
+    name: No swallowed error
+    regex: 'try\?'
+    match_kinds: [keyword]
+    message: Handle the error, or show the problem view.
