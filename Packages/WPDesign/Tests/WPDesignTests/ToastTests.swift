@@ -11,8 +11,14 @@ struct ToastTests {
     }
 
     @Test
-    func voiceOverGetsMoreTime() {
-        #expect(WPToast.lifetime(voiceOver: false) == .seconds(3.5))
-        #expect(WPToast.lifetime(voiceOver: true) == .seconds(10))
+    func aToastWithUndoStaysLonger() {
+        #expect(WPToast("Saved").lifetime(voiceOver: false) == .seconds(3.5))
+        #expect(WPToast("Saved", undo: {}).lifetime(voiceOver: false) == .seconds(6))
+    }
+
+    @Test
+    func voiceOverGetsTheLongestTime() {
+        #expect(WPToast("Saved").lifetime(voiceOver: true) == .seconds(10))
+        #expect(WPToast("Saved", undo: {}).lifetime(voiceOver: true) == .seconds(10))
     }
 }

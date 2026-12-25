@@ -28,6 +28,10 @@ xcodebuild test -project FiveWorkplace.xcodeproj -scheme FiveWorkplace \
 | `FiveWorkplaceUITests/` | Tests that open the app |
 | `checks/` | Rules that the Swift tools do not have |
 
+## Known for later
+
+The app is portrait only. A shared screen or an opened picture may turn sideways later.
+
 ## Pictures of the parts
 
 `FiveWorkplaceTests/__Snapshots__` holds a picture of every state. To make new ones, run the workflow `record-pictures` on your branch, download `part-pictures`, look at them, and commit them.

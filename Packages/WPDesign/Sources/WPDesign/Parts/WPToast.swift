@@ -17,9 +17,10 @@ public struct WPToast: Identifiable, Equatable {
         lhs.id == rhs.id
     }
 
-    /// VoiceOver users need longer to hear the message and to reach Undo.
-    static func lifetime(voiceOver: Bool) -> Duration {
-        voiceOver ? .seconds(10) : .milliseconds(3500)
+    /// Undo needs time to be reached, and VoiceOver users also need time to hear the message.
+    func lifetime(voiceOver: Bool) -> Duration {
+        if voiceOver { return .seconds(10) }
+        return undo == nil ? .milliseconds(3500) : .seconds(6)
     }
 }
 
@@ -64,7 +65,7 @@ private struct WPToastModifier: ViewModifier {
         guard let current = toast else { return }
         AccessibilityNotification.Announcement(current.text).post()
         do {
-            try await Task.sleep(for: WPToast.lifetime(voiceOver: voiceOver))
+            try await Task.sleep(for: current.lifetime(voiceOver: voiceOver))
         } catch {
             // Cancelled: a newer toast has its own clock.
             return

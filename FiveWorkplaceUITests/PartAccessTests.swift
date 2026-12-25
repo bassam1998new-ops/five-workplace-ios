@@ -46,7 +46,7 @@ final class PartAccessTests: XCTestCase {
         live.buttons["Show toast"].tap()
         let words = live.staticTexts["Approved"]
         XCTAssertTrue(words.waitForExistence(timeout: 2))
-        XCTAssertTrue(words.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(words.waitForNonExistence(timeout: 12))
     }
 
     private func check(_ control: XCUIElement, part: String) {
