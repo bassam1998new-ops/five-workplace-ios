@@ -1,0 +1,569 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F5A000000000000000000001 /* WPDesign in Frameworks */ = {isa = PBXBuildFile; productRef = F5A000000000000000000002 /* WPDesign */; };
+		F5A000000000000000000003 /* WPShell in Frameworks */ = {isa = PBXBuildFile; productRef = F5A000000000000000000004 /* WPShell */; };
+		F5A000000000000000000005 /* WPToday in Frameworks */ = {isa = PBXBuildFile; productRef = F5A000000000000000000006 /* WPToday */; };
+		F5A000000000000000000007 /* WPOffice in Frameworks */ = {isa = PBXBuildFile; productRef = F5A000000000000000000008 /* WPOffice */; };
+		F5A000000000000000000009 /* WPChat in Frameworks */ = {isa = PBXBuildFile; productRef = F5A00000000000000000000A /* WPChat */; };
+		F5A00000000000000000000B /* WPWork in Frameworks */ = {isa = PBXBuildFile; productRef = F5A00000000000000000000C /* WPWork */; };
+		F5A00000000000000000000D /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = F5A00000000000000000000E /* SnapshotTesting */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F5A000000000000000000011 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5A00000000000000000000F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F5A000000000000000000010;
+			remoteInfo = FiveWorkplace;
+		};
+		F5A000000000000000000012 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5A00000000000000000000F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F5A000000000000000000010;
+			remoteInfo = FiveWorkplace;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F5A000000000000000000013 /* FiveWorkplace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FiveWorkplace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5A000000000000000000014 /* FiveWorkplaceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FiveWorkplaceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5A000000000000000000015 /* FiveWorkplaceUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FiveWorkplaceUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F5A000000000000000000016 /* Exceptions for "FiveWorkplace" folder in "FiveWorkplace" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F5A000000000000000000010 /* FiveWorkplace */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		F5A000000000000000000017 /* FiveWorkplace */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F5A000000000000000000016 /* Exceptions for "FiveWorkplace" folder in "FiveWorkplace" target */,
+			);
+			path = FiveWorkplace;
+			sourceTree = "<group>";
+		};
+		F5A000000000000000000018 /* FiveWorkplaceTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FiveWorkplaceTests;
+			sourceTree = "<group>";
+		};
+		F5A000000000000000000019 /* FiveWorkplaceUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FiveWorkplaceUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F5A00000000000000000001A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5A000000000000000000001 /* WPDesign in Frameworks */,
+				F5A000000000000000000003 /* WPShell in Frameworks */,
+				F5A000000000000000000005 /* WPToday in Frameworks */,
+				F5A000000000000000000007 /* WPOffice in Frameworks */,
+				F5A000000000000000000009 /* WPChat in Frameworks */,
+				F5A00000000000000000000B /* WPWork in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5A00000000000000000001B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5A00000000000000000000D /* SnapshotTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5A00000000000000000001C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F5A00000000000000000001E = {
+			isa = PBXGroup;
+			children = (
+				F5A000000000000000000017 /* FiveWorkplace */,
+				F5A000000000000000000018 /* FiveWorkplaceTests */,
+				F5A000000000000000000019 /* FiveWorkplaceUITests */,
+				F5A00000000000000000001D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F5A00000000000000000001D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F5A000000000000000000013 /* FiveWorkplace.app */,
+				F5A000000000000000000014 /* FiveWorkplaceTests.xctest */,
+				F5A000000000000000000015 /* FiveWorkplaceUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F5A000000000000000000010 /* FiveWorkplace */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F5A00000000000000000001F /* Build configuration list for PBXNativeTarget "FiveWorkplace" */;
+			buildPhases = (
+				F5A000000000000000000020 /* Sources */,
+				F5A00000000000000000001A /* Frameworks */,
+				F5A000000000000000000021 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F5A000000000000000000017 /* FiveWorkplace */,
+			);
+			name = FiveWorkplace;
+			packageProductDependencies = (
+				F5A000000000000000000002 /* WPDesign */,
+				F5A000000000000000000004 /* WPShell */,
+				F5A000000000000000000006 /* WPToday */,
+				F5A000000000000000000008 /* WPOffice */,
+				F5A00000000000000000000A /* WPChat */,
+				F5A00000000000000000000C /* WPWork */,
+			);
+			productName = FiveWorkplace;
+			productReference = F5A000000000000000000013 /* FiveWorkplace.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F5A000000000000000000026 /* FiveWorkplaceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F5A000000000000000000022 /* Build configuration list for PBXNativeTarget "FiveWorkplaceTests" */;
+			buildPhases = (
+				F5A000000000000000000023 /* Sources */,
+				F5A00000000000000000001B /* Frameworks */,
+				F5A000000000000000000024 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F5A000000000000000000025 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F5A000000000000000000018 /* FiveWorkplaceTests */,
+			);
+			name = FiveWorkplaceTests;
+			packageProductDependencies = (
+				F5A00000000000000000000E /* SnapshotTesting */,
+			);
+			productName = FiveWorkplaceTests;
+			productReference = F5A000000000000000000014 /* FiveWorkplaceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F5A00000000000000000002B /* FiveWorkplaceUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F5A000000000000000000027 /* Build configuration list for PBXNativeTarget "FiveWorkplaceUITests" */;
+			buildPhases = (
+				F5A000000000000000000028 /* Sources */,
+				F5A00000000000000000001C /* Frameworks */,
+				F5A000000000000000000029 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F5A00000000000000000002A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F5A000000000000000000019 /* FiveWorkplaceUITests */,
+			);
+			name = FiveWorkplaceUITests;
+			packageProductDependencies = (
+			);
+			productName = FiveWorkplaceUITests;
+			productReference = F5A000000000000000000015 /* FiveWorkplaceUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F5A00000000000000000000F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					F5A000000000000000000010 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					F5A000000000000000000026 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = F5A000000000000000000010;
+					};
+					F5A00000000000000000002B = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = F5A000000000000000000010;
+					};
+				};
+			};
+			buildConfigurationList = F5A00000000000000000002C /* Build configuration list for PBXProject "FiveWorkplace" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ar,
+			);
+			mainGroup = F5A00000000000000000001E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F5A00000000000000000002D /* XCLocalSwiftPackageReference "Packages/WPDesign" */,
+				F5A00000000000000000002E /* XCLocalSwiftPackageReference "Packages/WPShell" */,
+				F5A00000000000000000002F /* XCLocalSwiftPackageReference "Packages/WPToday" */,
+				F5A000000000000000000030 /* XCLocalSwiftPackageReference "Packages/WPOffice" */,
+				F5A000000000000000000031 /* XCLocalSwiftPackageReference "Packages/WPChat" */,
+				F5A000000000000000000032 /* XCLocalSwiftPackageReference "Packages/WPWork" */,
+				F5A000000000000000000033 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F5A00000000000000000001D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F5A000000000000000000010 /* FiveWorkplace */,
+				F5A000000000000000000026 /* FiveWorkplaceTests */,
+				F5A00000000000000000002B /* FiveWorkplaceUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F5A000000000000000000021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5A000000000000000000024 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5A000000000000000000029 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F5A000000000000000000020 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5A000000000000000000023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5A000000000000000000028 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F5A000000000000000000025 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F5A000000000000000000010 /* FiveWorkplace */;
+			targetProxy = F5A000000000000000000011 /* PBXContainerItemProxy */;
+		};
+		F5A00000000000000000002A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F5A000000000000000000010 /* FiveWorkplace */;
+			targetProxy = F5A000000000000000000012 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F5A000000000000000000034 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F5A000000000000000000035 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F5A000000000000000000036 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FiveWorkplace/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = space.thefive.workplace;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		F5A000000000000000000037 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FiveWorkplace/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = space.thefive.workplace;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		F5A000000000000000000038 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = space.thefive.workplace.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FiveWorkplace.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FiveWorkplace";
+			};
+			name = Debug;
+		};
+		F5A000000000000000000039 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = space.thefive.workplace.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FiveWorkplace.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FiveWorkplace";
+			};
+			name = Release;
+		};
+		F5A00000000000000000003A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = space.thefive.workplace.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = FiveWorkplace;
+			};
+			name = Debug;
+		};
+		F5A00000000000000000003B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = space.thefive.workplace.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = FiveWorkplace;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F5A00000000000000000002C /* Build configuration list for PBXProject "FiveWorkplace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5A000000000000000000034 /* Debug */,
+				F5A000000000000000000035 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F5A00000000000000000001F /* Build configuration list for PBXNativeTarget "FiveWorkplace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5A000000000000000000036 /* Debug */,
+				F5A000000000000000000037 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F5A000000000000000000022 /* Build configuration list for PBXNativeTarget "FiveWorkplaceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5A000000000000000000038 /* Debug */,
+				F5A000000000000000000039 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F5A000000000000000000027 /* Build configuration list for PBXNativeTarget "FiveWorkplaceUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5A00000000000000000003A /* Debug */,
+				F5A00000000000000000003B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		F5A00000000000000000002D /* XCLocalSwiftPackageReference "Packages/WPDesign" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WPDesign;
+		};
+		F5A00000000000000000002E /* XCLocalSwiftPackageReference "Packages/WPShell" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WPShell;
+		};
+		F5A00000000000000000002F /* XCLocalSwiftPackageReference "Packages/WPToday" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WPToday;
+		};
+		F5A000000000000000000030 /* XCLocalSwiftPackageReference "Packages/WPOffice" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WPOffice;
+		};
+		F5A000000000000000000031 /* XCLocalSwiftPackageReference "Packages/WPChat" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WPChat;
+		};
+		F5A000000000000000000032 /* XCLocalSwiftPackageReference "Packages/WPWork" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WPWork;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F5A000000000000000000033 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = exactVersion;
+				version = 1.19.7;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F5A000000000000000000002 /* WPDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WPDesign;
+		};
+		F5A000000000000000000004 /* WPShell */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WPShell;
+		};
+		F5A000000000000000000006 /* WPToday */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WPToday;
+		};
+		F5A000000000000000000008 /* WPOffice */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WPOffice;
+		};
+		F5A00000000000000000000A /* WPChat */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WPChat;
+		};
+		F5A00000000000000000000C /* WPWork */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WPWork;
+		};
+		F5A00000000000000000000E /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F5A000000000000000000033 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F5A00000000000000000000F /* Project object */;
+}
