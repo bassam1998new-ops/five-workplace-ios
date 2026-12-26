@@ -16,9 +16,13 @@ public struct WPToggle: View {
                 .wpText(.body)
                 .foregroundStyle(WPColor.ink.color)
                 .fixedSize(horizontal: false, vertical: true)
-                // Inside the toggle, because a height around it does not make its touch area larger.
-                .frame(minHeight: WPSize.touch)
         }
         .tint(WPColor.switchOn.color)
+        .frame(minHeight: WPSize.touch)
+        // The system's switch takes only touches on itself, so the rest of the row passes them on.
+        .contentShape(.rect)
+        .onTapGesture {
+            withAnimation { isOn.toggle() }
+        }
     }
 }

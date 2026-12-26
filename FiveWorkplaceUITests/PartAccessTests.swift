@@ -44,6 +44,21 @@ final class PartAccessTests: XCTestCase {
         XCTAssertTrue(card("Put the new menu live?", in: deck).waitForExistence(timeout: 5))
     }
 
+    func testTheWholeRowOfAToggleSwitchesItOnce() {
+        let row = XCUIApplication.launched(in: .english, part: "toggle").sample("off").switches["Quiet hours"]
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        XCTAssertEqual(row.value as? String, "0")
+        let places = ["words": (0.1, 0.5), "above the switch": (0.93, 0.05), "switch": (0.93, 0.5)]
+        for (place, at) in places {
+            for value in ["1", "0"] {
+                row.coordinate(withNormalizedOffset: CGVector(dx: at.0, dy: at.1)).tap()
+                let hasValue = NSPredicate(format: "value == %@", value)
+                let isSwitched = XCTNSPredicateExpectation(predicate: hasValue, object: row)
+                XCTAssertEqual(XCTWaiter.wait(for: [isSwitched], timeout: 5), .completed, "\(place) to \(value)")
+            }
+        }
+    }
+
     func testAToastGoesAwayByItself() {
         let app = XCUIApplication.launched(in: .english, part: "toast")
         let live = app.sample("live")
