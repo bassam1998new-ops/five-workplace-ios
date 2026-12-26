@@ -64,7 +64,11 @@ jobs:
       # xcbeautify hides some failures, for example a package that cannot be resolved.
       - name: Show why the release build failed
         if: ${{ failure() }}
-        run: grep -nE "error|BUILD FAILED|cannot|could not" build-release.log | head -40; tail -40 build-release.log
+        run: |
+          grep -nE "error:|BUILD FAILED|cannot|could not" build-release.log | head -40
+          # When the Swift compiler itself stops, these lines name the function it was working on.
+          grep -nE "^[0-9]+\.[[:space:]]|While (emitting|evaluating|running|silgen)|Assertion|LLVM ERROR" build-release.log | cut -c1-600 | head -40
+          tail -40 build-release.log | cut -c1-400
       - name: Unit, picture and screen tests
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
