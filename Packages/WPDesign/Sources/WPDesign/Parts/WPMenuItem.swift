@@ -103,18 +103,20 @@ private struct WPMenuLine: View {
 
 /// The tick of a selected line. A tap runs the line's action, and the tick stays until the owner changes the choice.
 ///
-/// `Binding(get:set:)` with a `Bool` stops the Swift 6.3 compiler in release builds, so the toggle binds to this object.
+/// `Binding(get:set:)` with a `Bool` stops the Swift 6.3 compiler in release builds,
+/// so the toggle binds to this object.
 @MainActor
 @Observable
 private final class WPMenuTick {
+    var isOn = true {
+        didSet {
+            action()
+        }
+    }
+
     private let action: @MainActor () -> Void
 
     init(action: @escaping @MainActor () -> Void) {
         self.action = action
-    }
-
-    var isOn: Bool {
-        get { true }
-        set { action() }
     }
 }
