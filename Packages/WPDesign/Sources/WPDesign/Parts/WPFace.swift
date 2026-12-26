@@ -139,6 +139,7 @@ public struct WPFace: View {
             .resizable()
             .scaledToFit()
             .frame(width: size.diameter * 0.45, height: size.diameter * 0.45)
+            .accessibilityHidden(true)
     }
 
     private func dot(_ status: WPFaceStatus) -> some View {
@@ -150,6 +151,7 @@ public struct WPFace: View {
             .padding(2.5)
             .background(WPColor.page.color, in: .circle)
             .padding([.bottom, .trailing], -2)
+            .accessibilityHidden(true)
     }
 
     /// Each status has its own shape, so that colour is not the only sign.
