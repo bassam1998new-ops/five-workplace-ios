@@ -42,13 +42,19 @@ final class PartPictureTests: XCTestCase {
     }
 
     private func comparePictures(_ look: PictureLook, of parts: [WPPart] = WPPart.allCases) {
+        // The pictures are drawn in this window. With its clock stopped, a spinner always shows its first moment.
+        let windows = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
+        XCTAssertFalse(windows.isEmpty, "No window to draw in")
+        for window in windows {
+            window.layer.speed = 0
+        }
         for part in parts {
             for sample in part.samples(in: look.language) {
                 assertSnapshot(
                     of: PicturePage(sample: sample, look: look),
                     as: .image(
                         drawHierarchyInKeyWindow: true,
-                        precision: sample.isMoving ? 0.9 : 0.995,
+                        precision: 0.995,
                         perceptualPrecision: 0.98,
                         traits: look.traits
                     ),

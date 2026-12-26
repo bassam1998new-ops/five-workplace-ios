@@ -22,7 +22,12 @@ final class PartAccessTests: XCTestCase {
                 let switches = samples.descendants(matching: .switch).allElementsBoundByIndex
                     .filter { !$0.label.isEmpty }
                 XCTAssertFalse(buttons.isEmpty && switches.isEmpty, "\(part) shows no control")
-                for control in buttons + switches {
+                // A menu holds a second, unnamed button of the system's own inside the named one.
+                let named = buttons.filter { !$0.label.isEmpty }.map { $0.frame.insetBy(dx: -1, dy: -1) }
+                let ownButtons = buttons.filter { button in
+                    !button.label.isEmpty || !named.contains { $0.contains(button.frame) }
+                }
+                for control in ownButtons + switches {
                     check(control, part: part)
                 }
                 try app.performAccessibilityAudit(for: [.sufficientElementDescription, .hitRegion])
@@ -32,11 +37,11 @@ final class PartAccessTests: XCTestCase {
 
     func testASwipeTakesTheFrontCardOffTheDeck() {
         let deck = XCUIApplication.launched(in: .english, part: "deck").sample("several")
-        let front = deck.staticTexts["The page text is ready"]
+        let front = card("The page text is ready", in: deck)
         XCTAssertTrue(front.waitForExistence(timeout: 10))
         front.swipeRight()
         XCTAssertTrue(front.waitForNonExistence(timeout: 5))
-        XCTAssertTrue(deck.staticTexts["Put the new menu live?"].waitForExistence(timeout: 5))
+        XCTAssertTrue(card("Put the new menu live?", in: deck).waitForExistence(timeout: 5))
     }
 
     func testAToastGoesAwayByItself() {
@@ -47,6 +52,11 @@ final class PartAccessTests: XCTestCase {
         let words = live.staticTexts["Approved"]
         XCTAssertTrue(words.waitForExistence(timeout: 2))
         XCTAssertTrue(words.waitForNonExistence(timeout: 12))
+    }
+
+    /// The words of a decision card are one element, so its name holds more than the title.
+    private func card(_ title: String, in deck: XCUIElement) -> XCUIElement {
+        deck.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
     }
 
     private func check(_ control: XCUIElement, part: String) {

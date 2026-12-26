@@ -15,7 +15,7 @@ extension WPSamples {
             WPPartSample("titleOnly") { WPProblemView(title) {} },
             WPPartSample("pressed") { normal.environment(\.wpShowsPressed, true) },
             WPPartSample("off") { normal.disabled(true) },
-            WPPartSample("loading", isMoving: true) { WPProblemView(title, message: message, isRetrying: true) {} },
+            WPPartSample("loading") { WPProblemView(title, message: message, isRetrying: true) {} },
             WPPartSample("long") { WPProblemView(long, message: long) {} }
         ]
     }

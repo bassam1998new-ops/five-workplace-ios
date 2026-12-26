@@ -37,7 +37,7 @@ extension WPSamples {
                         .accessibilityLabel(Text("Selected", bundle: .module))
                 })
             },
-            WPPartSample("loading", isMoving: true) {
+            WPPartSample("loading") {
                 WPListRow(title, subtitle: subtitle, leading: { icon }, trailing: { ProgressView() })
             },
             WPPartSample("done") { WPListRow(title, subtitle: subtitle, isDone: true, leading: { icon }) },

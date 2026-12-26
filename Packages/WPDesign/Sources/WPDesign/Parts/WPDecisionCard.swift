@@ -73,6 +73,8 @@ public struct WPDecisionCard<Picture: View>: View {
                     .accessibilityHidden(true)
             }
         }
+        // One element, or the swipe actions of a deck also land on the picture and on each short line.
+        .accessibilityElement(children: .combine)
     }
 
     private var words: some View {
