@@ -4,7 +4,6 @@ import SwiftUI
 extension WPSamples {
     static func face(_ language: WPSampleLanguage) -> [WPPartSample] {
         let person = language.string("Pip Marlow", "بدر النجمي")
-        let long = language.string("Juniper Bartholomew Quillfeather", "لولو عبد القمر الفضائي")
         let agent = WPFace.Kind.agent(Image(systemName: "sparkles"))
         let agentName = language.string("Orbit", "مدار")
         let room = WPFace.Kind.room(systemImage: "cup.and.saucer.fill")
@@ -16,9 +15,7 @@ extension WPSamples {
             WPPartSample("available") { faces(person, tint: .butter, status: .available) },
             WPPartSample("busy") { faces(person, tint: .lilac, status: .busy) },
             WPPartSample("away") { faces(person, tint: .sky, status: .away) },
-            WPPartSample("oneName") { WPFace(language.string("Pip", "بدر")) },
-            WPPartSample("noName") { WPFace("") },
-            WPPartSample("long") { faces(long, tint: .mint, status: .available) }
+            WPPartSample("noName") { WPFace("") }
         ]
     }
 

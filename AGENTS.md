@@ -5,7 +5,8 @@ The rules are in the web repo, `the-five-workplace`, which has the same owner as
 ## What differs here
 
 - **Issues** stay in the-five-workplace. A pull request title names the story and the issue with its repo, for example `WP-144: Add the ring (<owner>/the-five-workplace#168)`.
-- **Design**: the owner's iPhone prototype, given by the design lead. Never commit it or pictures of it. No screen is closed as "matching" before the owner says the design is final.
+- **Design**: the owner's iPhone prototype. It is **not frozen yet**: never commit it or pictures of it, and close no screen as "matching" before it is. When the owner freezes it, it comes to [prototype/ios](https://github.com/bassam1998new-ops/the-five-workplace/tree/main/prototype/ios) in the plan repo, with every screen, state and picture, and this line changes.
+- **From that day the hard rule holds here too**: build and wire it exactly the same: layout, parts, words, every state, movement, and every action with its real work behind it. No redesign; only the owner changes the design ([the full rule](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/AGENTS.md#hard-rule-build-the-prototype-as-it-is)).
 - **Layers**: `WPDesign` knows no other package. `WPShell` and the tab packages know only `WPDesign`. A tab never imports another tab. The app target puts them together.
 - **Named values**: a page never types a colour, size or text style; it uses `WPColor`, `WPSpace`, `WPSize`, `WPCorner`, `wpText` and `WPMotion`. A part may keep its own measurements.
 - **System first**: lists, sheets, menus, switches, swipes and springs are the phone's own. Build one only when the phone has none that fits.

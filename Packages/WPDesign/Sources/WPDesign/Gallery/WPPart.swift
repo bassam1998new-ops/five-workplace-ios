@@ -49,14 +49,11 @@ public enum WPPart: String, CaseIterable, Identifiable, Sendable {
 /// One state of one part. `id` names the picture file, so it never changes without a new picture.
 public struct WPPartSample: Identifiable {
     public let id: String
-    /// The sample never stands still, for example a spinner, so two pictures of it always differ a little.
-    public let isMoving: Bool
     public let content: AnyView
 
     @MainActor
-    init(_ id: String, isMoving: Bool = false, @ViewBuilder content: () -> some View) {
+    init(_ id: String, @ViewBuilder content: () -> some View) {
         self.id = id
-        self.isMoving = isMoving
         self.content = AnyView(content())
     }
 }

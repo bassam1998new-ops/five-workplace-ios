@@ -22,7 +22,7 @@ extension WPSamples {
             WPPartSample("wide") { WPButton(title, fillsWidth: true) {} },
             WPPartSample("pressed") { WPButton(title) {}.environment(\.wpShowsPressed, true) },
             WPPartSample("off") { WPButton(title) {}.disabled(true) },
-            WPPartSample("loading", isMoving: true) { WPButton(title, isLoading: true) {} },
+            WPPartSample("loading") { WPButton(title, isLoading: true) {} },
             WPPartSample("long") { WPButton(long, fillsWidth: true) {} }
         ]
     }

@@ -44,12 +44,14 @@ final class PartPictureTests: XCTestCase {
     private func comparePictures(_ look: PictureLook, of parts: [WPPart] = WPPart.allCases) {
         for part in parts {
             for sample in part.samples(in: look.language) {
+                let page = StillPage(PicturePage(sample: sample, look: look))
                 assertSnapshot(
-                    of: PicturePage(sample: sample, look: look),
+                    of: page.controller,
                     as: .image(
                         drawHierarchyInKeyWindow: true,
-                        precision: sample.isMoving ? 0.9 : 0.995,
+                        precision: 0.995,
                         perceptualPrecision: 0.98,
+                        size: page.size,
                         traits: look.traits
                     ),
                     named: "\(sample.id)-\(look.name)",
@@ -68,7 +70,7 @@ private struct PictureLook {
     var bars = WPBarLook.automatic
 
     /// System controls inside a part read these, SwiftUI reads the environment of `PicturePage`.
-    var traits: UITraitCollection {
+    @MainActor var traits: UITraitCollection {
         UITraitCollection { traits in
             traits.userInterfaceStyle = isNight ? .dark : .light
             traits.layoutDirection = language == .arabic ? .rightToLeft : .leftToRight
@@ -93,5 +95,26 @@ private struct PicturePage: View {
             .environment(\.dynamicTypeSize, look.usesLargestText ? .accessibility5 : .large)
             .environment(\.wpBarLook, look.bars)
             .environment(\.colorScheme, look.isNight ? .dark : .light)
+    }
+}
+
+/// A page whose clock stands still, so a spinner shows the same moment in every picture.
+///
+/// The page is a child because a picture starts at the drawn view and ignores a stopped clock above it.
+@MainActor
+private struct StillPage {
+    let controller = UIViewController()
+    let size: CGSize
+
+    init(_ content: PicturePage) {
+        let page = UIHostingController(rootView: content)
+        page.safeAreaRegions = []
+        size = page.sizeThatFits(in: .zero)
+        page.view.layer.speed = 0
+        page.view.frame = controller.view.bounds
+        page.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        controller.addChild(page)
+        controller.view.addSubview(page.view)
+        page.didMove(toParent: controller)
     }
 }

@@ -2,7 +2,7 @@
 
 The iPhone app of The Five Workplace. Swift 6, SwiftUI, iOS 17 and later, English and Arabic.
 
-Rules for everyone who builds here: [AGENTS.md](AGENTS.md).
+Rules for everyone who builds here: [AGENTS.md](AGENTS.md). The plan, the issues and the design are in [the-five-workplace](https://github.com/bassam1998new-ops/the-five-workplace/); only the app's code is here.
 
 ## Build and test
 

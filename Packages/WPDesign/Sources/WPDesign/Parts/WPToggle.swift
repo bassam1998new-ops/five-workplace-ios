@@ -19,5 +19,10 @@ public struct WPToggle: View {
         }
         .tint(WPColor.switchOn.color)
         .frame(minHeight: WPSize.touch)
+        // The system's switch takes only touches on itself, so the rest of the row passes them on.
+        .contentShape(.rect)
+        .onTapGesture {
+            withAnimation { isOn.toggle() }
+        }
     }
 }

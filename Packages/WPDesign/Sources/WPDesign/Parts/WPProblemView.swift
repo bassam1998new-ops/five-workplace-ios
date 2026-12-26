@@ -19,6 +19,7 @@ public struct WPProblemView: View {
             Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 44, weight: .semibold))
                 .foregroundStyle(WPColor.danger.color)
+                .accessibilityHidden(true)
         }
     }
 
