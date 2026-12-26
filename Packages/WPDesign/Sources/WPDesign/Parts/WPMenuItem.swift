@@ -1,3 +1,4 @@
+import Observation
 import SwiftUI
 
 /// One line of a menu or of a long-press menu.
@@ -76,7 +77,7 @@ private struct WPMenuLine: View {
     var body: some View {
         // Only a toggle gets the system's tick, which VoiceOver also reads.
         if item.isSelected {
-            Toggle(isOn: selection) { name }
+            Toggle(isOn: Bindable(WPMenuTick(action: item.action)).isOn) { name }
         } else {
             Button(role: item.role) {
                 item.action()
@@ -84,12 +85,6 @@ private struct WPMenuLine: View {
                 name
             }
         }
-    }
-
-    private var selection: Binding<Bool> {
-        let isSelected = item.isSelected
-        let action = item.action
-        return Binding(get: { isSelected }, set: { @MainActor _ in action() })
     }
 
     @ViewBuilder
@@ -103,5 +98,23 @@ private struct WPMenuLine: View {
         } else {
             item.title
         }
+    }
+}
+
+/// The tick of a selected line. A tap runs the line's action, and the tick stays until the owner changes the choice.
+///
+/// `Binding(get:set:)` with a `Bool` stops the Swift 6.3 compiler in release builds, so the toggle binds to this object.
+@MainActor
+@Observable
+private final class WPMenuTick {
+    private let action: @MainActor () -> Void
+
+    init(action: @escaping @MainActor () -> Void) {
+        self.action = action
+    }
+
+    var isOn: Bool {
+        get { true }
+        set { action() }
     }
 }
