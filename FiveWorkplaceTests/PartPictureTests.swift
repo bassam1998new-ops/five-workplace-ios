@@ -68,7 +68,7 @@ private struct PictureLook {
     var bars = WPBarLook.automatic
 
     /// System controls inside a part read these, SwiftUI reads the environment of `PicturePage`.
-    var traits: UITraitCollection {
+    @MainActor var traits: UITraitCollection {
         UITraitCollection { traits in
             traits.userInterfaceStyle = isNight ? .dark : .light
             traits.layoutDirection = language == .arabic ? .rightToLeft : .leftToRight
