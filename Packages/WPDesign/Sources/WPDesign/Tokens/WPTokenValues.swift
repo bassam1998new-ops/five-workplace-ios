@@ -1,6 +1,6 @@
 import CoreGraphics
 
-// The web app's tokens.json replaces this whole file when it exists: only plain values live here.
+// Only plain values live here. The soft colours are the same in every app: checks/shared_colours.py compares them.
 
 public extension WPColor {
     var day: WPColorValue {
