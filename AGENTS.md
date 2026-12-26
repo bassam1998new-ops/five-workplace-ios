@@ -15,11 +15,14 @@ The rules are in the web repo, `the-five-workplace`, which has the same owner as
 - **Text**: English and Arabic together, in the package's `Localizable.xcstrings`, read with `bundle: .module`. Text from people is `Text(verbatim:)`.
 - **No signing** key, certificate, profile or team id in this repo.
 
+**Skills.** The step lists for daily work are in the plan's repo: [start a story](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/start-story/SKILL.md), [compare a screen with its design](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/compare-screen/SKILL.md), [land a pull request](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/land-pull-request/SKILL.md).
+
 ## Checks
 
 | Check | What fails it | Run it yourself |
 | --- | --- | --- |
 | `rules` | Unfinished work, comments that do not say why, values typed in a page, missing Arabic or English | `python3 checks/test_rules.py && python3 checks/rules.py` |
+| `rules` | A soft brand colour differs from [the one all apps share](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/phone-apps.md#one-set-of-brand-colours) | `python3 checks/test_shared_colours.py && python3 checks/shared_colours.py` |
 | `lint` | SwiftFormat, SwiftLint (strict) | `swiftformat --lint .` and `swiftlint lint --strict` |
 | `test` | The release build, unit tests, picture tests, screen tests | see [README.md](README.md) |
 | `secret-scan` | gitleaks finds a secret | |

@@ -30,6 +30,10 @@ jobs:
         run: python3 checks/test_rules.py
       - name: Check unfinished work, comments, typed values and translations
         run: python3 checks/rules.py
+      - name: Prove the shared colour check
+        run: python3 checks/test_shared_colours.py
+      - name: Compare the brand colours with the other apps
+        run: python3 checks/shared_colours.py
 
   lint:
     name: lint
