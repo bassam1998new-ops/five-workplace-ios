@@ -17,6 +17,12 @@ The rules are in the web repo, `the-five-workplace`, which has the same owner as
 
 **Skills.** The step lists for daily work are in the plan's repo: [start a story](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/start-story/SKILL.md), [compare a screen with its design](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/compare-screen/SKILL.md), [land a pull request](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/land-pull-request/SKILL.md).
 
+## Closing your work
+
+- **Small work stays quick.** A fix needs green checks. A story needs its "Proof of done", with the merge in this repo and a green `ios-ci` run on `main`.
+- **A big part (`wp:type-epic`) or a risky task (`needs-recording`) also needs a video of it working on a simulator against the beta and a second agent who tries it again.** A big part also needs the owner's yes. GitHub reopens the issue when one is missing and says which.
+- **You are never stuck.** Cannot do a step, for example no free Mac? Write it under `Not possible` with the reason, ask the owner, and take the next story. Never fake a proof. [How to do it, step by step](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/DEFINITION-OF-READY-AND-DONE.md#recorded-proof-a-big-part-or-a-risky-task).
+
 ## Checks
 
 | Check | What fails it | Run it yourself |
