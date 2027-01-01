@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// A labelled place to write in. What is wrong is said in red under it.
+/// Its box is white on a page or a sheet, and the page colour when it lies on a card.
 public struct WPField: View {
     public enum Kind: Sendable {
         case line
@@ -16,8 +17,16 @@ public struct WPField: View {
     @Binding private var text: String
     private let kind: Kind
     private let error: Text?
+    private let isOnCard: Bool
 
-    public init(_ label: Text, text: Binding<String>, kind: Kind = .line, error: Text? = nil) {
+    public init(
+        _ label: Text,
+        text: Binding<String>,
+        kind: Kind = .line,
+        error: Text? = nil,
+        isOnCard: Bool = false
+    ) {
+        self.isOnCard = isOnCard
         self.label = label
         _text = text
         self.kind = kind
@@ -25,7 +34,7 @@ public struct WPField: View {
     }
 
     public var body: some View {
-        WPFieldFrame(label: label, error: error, border: border) {
+        WPFieldFrame(label: label, error: error, border: border, isOnCard: isOnCard) {
             input
                 .focused($isFocused)
                 .wpText(.body)
@@ -61,8 +70,10 @@ public struct WPSelectField: View {
     private let value: Text
     private let items: [WPMenuItem]
     private let error: Text?
+    private let isOnCard: Bool
 
-    public init(_ label: Text, value: Text, items: [WPMenuItem], error: Text? = nil) {
+    public init(_ label: Text, value: Text, items: [WPMenuItem], error: Text? = nil, isOnCard: Bool = false) {
+        self.isOnCard = isOnCard
         self.label = label
         self.value = value
         self.items = items
@@ -71,7 +82,12 @@ public struct WPSelectField: View {
 
     public var body: some View {
         WPMenu(items) {
-            WPFieldFrame(label: label, error: error, border: error == nil ? nil : .danger) {
+            WPFieldFrame(
+                label: label,
+                error: error,
+                border: error == nil ? nil : .danger,
+                isOnCard: isOnCard
+            ) {
                 HStack(spacing: WPSpace.small) {
                     value
                         .wpText(.body)
@@ -94,6 +110,7 @@ private struct WPFieldFrame<Content: View>: View {
     let label: Text
     let error: Text?
     let border: WPColor?
+    let isOnCard: Bool
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -108,7 +125,7 @@ private struct WPFieldFrame<Content: View>: View {
                 .padding(.horizontal, WPSpace.large)
                 .padding(.vertical, WPSpace.medium)
                 .frame(minHeight: WPSize.field)
-                .background(WPColor.page.color, in: shape)
+                .background(isOnCard ? WPColor.page.color : WPColor.card.color, in: shape)
                 .overlay {
                     if let border {
                         shape.strokeBorder(border.color, lineWidth: WPSize.focus)

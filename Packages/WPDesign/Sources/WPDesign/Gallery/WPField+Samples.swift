@@ -17,6 +17,11 @@ extension WPSamples {
             WPPartSample("off") { written(label, value).disabled(true) },
             WPPartSample("long") { written(label, long, kind: .long) },
             WPPartSample("secret") { written(label, value, kind: .secret) },
+            WPPartSample("onCard") {
+                written(label, value, isOnCard: true)
+                    .padding(WPSpace.large)
+                    .background(WPColor.card.color)
+            },
             WPPartSample("choose") {
                 WPSelectField(label, value: team, items: [WPMenuItem(id: "team", title: team) {}])
             }
@@ -27,10 +32,11 @@ extension WPSamples {
         _ label: Text,
         _ value: String,
         kind: WPField.Kind = .line,
-        error: Text? = nil
+        error: Text? = nil,
+        isOnCard: Bool = false
     ) -> some View {
         WPSampleState(value) { text in
-            WPField(label, text: text, kind: kind, error: error)
+            WPField(label, text: text, kind: kind, error: error, isOnCard: isOnCard)
         }
     }
 }
