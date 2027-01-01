@@ -12,7 +12,8 @@ extension WPSamples {
             WPPartSample("off") { ticked(title, isOn: false) },
             WPPartSample("on") { ticked(title, isOn: true) },
             WPPartSample("locked") { ticked(title, isOn: false, isLocked: true) },
-            WPPartSample("long") { ticked(long, isOn: true) }
+            WPPartSample("long") { ticked(long, isOn: true) },
+            WPPartSample("chosenMark") { WPSelectedMark() }
         ]
     }
 

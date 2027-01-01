@@ -27,7 +27,12 @@ struct ContrastTests {
             Pair(text: .onMain, background: .main),
             Pair(text: .onDanger, background: .danger),
             Pair(text: .onToast, background: .toast),
-            Pair(text: .toastAction, background: .toast)
+            Pair(text: .tagInk, background: .toastAction, base: .toast),
+            Pair(text: .onDangerSoft, background: .dangerSoft),
+            Pair(text: .tagLateInk, background: .tagLate),
+            Pair(text: .tagInk, background: .tagGood),
+            Pair(text: .tagInk, background: .tagWaiting),
+            Pair(text: .tagInk, background: .tagUnmet)
         ]
 
     @Test(arguments: pairs)

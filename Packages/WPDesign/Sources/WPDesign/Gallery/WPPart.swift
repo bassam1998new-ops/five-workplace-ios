@@ -12,6 +12,13 @@ public enum WPPart: String, CaseIterable, Identifiable, Sendable {
     case checkRow
     case pills
     case optionRow
+    case field
+    case codeBoxes
+    case tag
+    case confirm
+    case notice
+    case dropZone
+    case faceStack
     case face
     case ring
     case decisionCard
@@ -38,6 +45,13 @@ public enum WPPart: String, CaseIterable, Identifiable, Sendable {
         case .checkRow: WPSamples.checkRow(language)
         case .pills: WPSamples.pills(language)
         case .optionRow: WPSamples.optionRow(language)
+        case .field: WPSamples.field(language)
+        case .codeBoxes: WPSamples.codeBoxes(language)
+        case .tag: WPSamples.tag(language)
+        case .confirm: WPSamples.confirm(language)
+        case .notice: WPSamples.notice(language)
+        case .dropZone: WPSamples.dropZone(language)
+        case .faceStack: WPSamples.faceStack(language)
         case .face: WPSamples.face(language)
         case .ring: WPSamples.ring(language)
         case .decisionCard: WPSamples.decisionCard(language)

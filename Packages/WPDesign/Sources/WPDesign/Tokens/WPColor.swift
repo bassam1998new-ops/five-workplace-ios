@@ -36,7 +36,17 @@ public enum WPColor: String, CaseIterable, Sendable {
     case onTint
     case toast
     case onToast
+    /// The pill inside a toast.
     case toastAction
+    /// A soft red card and its words.
+    case dangerSoft
+    case onDangerSoft
+    case tagGood
+    case tagWaiting
+    case tagLate
+    case tagLateInk
+    case tagUnmet
+    case tagInk
 
     /// Follows day and night, and the `colorScheme` set on the view.
     public var color: Color {
