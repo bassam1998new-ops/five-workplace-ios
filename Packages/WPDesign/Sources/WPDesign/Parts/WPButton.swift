@@ -14,7 +14,7 @@ public struct WPButton: View {
             case .main: .main
             case .quiet: .quiet
             case .quietOnTint: .quietOnTint
-            case .danger: .danger
+            case .danger: .positive
             }
         }
 

@@ -37,7 +37,7 @@ public struct WPIconButton: View {
                 }
         }
         .buttonStyle(WPPressStyle())
-        .accessibilityLabel(label)
+        .accessibilityLabel(Text(verbatim: ""))
         .accessibilityValue(badge > 0 ? Text("New: \(badge)", bundle: .module) : Text(verbatim: ""))
         .accessibilityShowsLargeContentViewer {
             Label { label } icon: { Image(systemName: systemImage) }

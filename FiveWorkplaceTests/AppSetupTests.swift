@@ -31,7 +31,7 @@ struct AppSetupTests {
         #expect(all.part == nil)
 
         defaults.set("button", forKey: "WPParts")
-        #expect(PartsRequest(defaults: defaults)?.part == .button)
+        #expect(PartsRequest(defaults: defaults)?.part == .toggle)
     }
 
     private func parts(of color: UIColor) -> [Int] {

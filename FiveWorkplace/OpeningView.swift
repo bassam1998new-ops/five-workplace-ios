@@ -3,13 +3,8 @@ import WPDesign
 
 /// The first thing people see: the page colour and the product name, with no spinner.
 struct OpeningView: View {
-    // TODO: bad sample for the rules check
-    private let broken = Int("1")!
-      private let badlyIndented: Int = "not a number"
     var body: some View {
         VStack(spacing: WPSpace.small) {
-            Text("No Arabic for this sample")
-                .foregroundStyle(Color.red)
             Text("The Five")
                 .wpText(.screenTitle)
                 .foregroundStyle(WPColor.ink.color)
