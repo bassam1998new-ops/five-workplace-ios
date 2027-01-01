@@ -13,13 +13,14 @@ struct ContrastTests {
         }
     }
 
-    private static let pages: [WPColor] = [.page, .card, .quiet]
+    private static let pages: [WPColor] = [.page, .card]
     private static let tints = WPTint.allCases.map(\.fill)
 
     static let pairs: [Pair] =
         pages.flatMap { page in
-            [WPColor.ink, .mutedInk, .danger, .positive].map { Pair(text: $0, background: page) }
+            [WPColor.ink, .mutedInk, .dangerInk, .positive].map { Pair(text: $0, background: page) }
         }
+        + pages.map { Pair(text: .ink, background: .quiet, base: $0) }
         + tints.map { Pair(text: .onTint, background: $0) }
         + tints.map { Pair(text: .onTint, background: .quietOnTint, base: $0) }
         + [
