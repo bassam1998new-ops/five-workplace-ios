@@ -18,6 +18,7 @@ struct ShellTests {
     }
 
     private func line(_ kind: WPLiveLine.Kind) -> WPLiveLine {
-        WPLiveLine(kind: kind, title: Text(verbatim: ""), detail: Text(verbatim: ""), actionTitle: Text(verbatim: "")) {}
+        let words = Text(verbatim: "")
+        return WPLiveLine(kind: kind, title: words, detail: words, actionTitle: words) {}
     }
 }

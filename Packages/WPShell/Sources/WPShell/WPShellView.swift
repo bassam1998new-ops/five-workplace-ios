@@ -52,7 +52,6 @@ public struct WPShellView<Page: View>: View {
         }
     }
 
-    @ViewBuilder
     private var signs: some View {
         VStack(spacing: WPSpace.small) {
             if isOffline {

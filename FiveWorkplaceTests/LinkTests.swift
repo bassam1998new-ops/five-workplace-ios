@@ -8,7 +8,8 @@ struct LinkTests {
     @Test(arguments: WPLink.Kind.allCases)
     func everyKindOpensByItsWord(kind: WPLink.Kind) throws {
         let link = try read("https://workplace.thefive.space/\(kind.rawValue)/\(Self.id)")
-        #expect(link == WPLink(kind: kind, id: try #require(UUID(uuidString: Self.id))))
+        let id = try #require(UUID(uuidString: Self.id))
+        #expect(link == WPLink(kind: kind, id: id))
     }
 
     @Test(arguments: [
@@ -37,10 +38,12 @@ struct LinkTests {
         "https://workplace.thefive.space:8443/task/\(id)"
     ])
     func everyOtherAddressStaysInTheBrowser(address: String) throws {
-        #expect(WPLink(try #require(URL(string: address))) == nil)
+        let url = try #require(URL(string: address))
+        #expect(WPLink(url) == nil)
     }
 
     private func read(_ address: String) throws -> WPLink {
-        try #require(WPLink(try #require(URL(string: address))))
+        let url = try #require(URL(string: address))
+        return try #require(WPLink(url))
     }
 }
