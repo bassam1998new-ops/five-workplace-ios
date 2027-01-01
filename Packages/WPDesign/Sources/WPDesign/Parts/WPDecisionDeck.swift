@@ -102,7 +102,6 @@ public struct WPDecisionDeck<Item: Identifiable, Card: View>: View {
             .padding(.vertical, WPSpace.small)
             .background(fill.color, in: .capsule)
             .padding(WPSpace.page)
-            .environment(\.colorScheme, .light)
             .opacity(Double(min(1, max(0, opacity))))
             .allowsHitTesting(false)
             .accessibilityHidden(true)

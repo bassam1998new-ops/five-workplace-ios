@@ -3,11 +3,11 @@ import XCTest
 @MainActor
 final class OpeningTests: XCTestCase {
     func testOpensInEnglish() {
-        expectName(["The Five", "Workplace"], in: .english)
+        expectName("The Five", in: .english)
     }
 
     func testOpensInArabic() {
-        expectName(["ذا فايف", "وركبليس"], in: .arabic)
+        expectName("ذا فايف", in: .arabic)
     }
 
     func testArabicRunsRightToLeft() {
@@ -22,12 +22,10 @@ final class OpeningTests: XCTestCase {
         XCTAssertLessThan(days.buttons["Day"].frame.minX, days.buttons["Month"].frame.minX)
     }
 
-    private func expectName(_ words: [String], in language: AppLanguage) {
+    private func expectName(_ name: String, in language: AppLanguage) {
         let app = XCUIApplication.launched(in: language)
         let opening = app.descendants(matching: .any)["opening"].firstMatch
         XCTAssertTrue(opening.waitForExistence(timeout: 10))
-        for word in words {
-            XCTAssertTrue(opening.label.contains(word), "\(opening.label) does not say \(word)")
-        }
+        XCTAssertEqual(opening.label, name)
     }
 }

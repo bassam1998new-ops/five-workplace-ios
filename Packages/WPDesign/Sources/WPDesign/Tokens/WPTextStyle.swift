@@ -9,6 +9,8 @@ public enum WPTextStyle: String, CaseIterable, Sendable {
     case sectionTitle
     case body
     case bodyStrong
+    /// The words of a button.
+    case button
     case secondary
     case secondaryStrong
     case caption
@@ -21,6 +23,7 @@ public enum WPTextStyle: String, CaseIterable, Sendable {
         case .cardTitle: 25
         case .sectionTitle: 22
         case .body, .bodyStrong: 17
+        case .button: 16
         case .secondary, .secondaryStrong: 15
         case .caption, .captionStrong: 13
         case .badge: 12
@@ -30,7 +33,7 @@ public enum WPTextStyle: String, CaseIterable, Sendable {
     var weight: Font.Weight {
         switch self {
         case .screenTitle, .cardTitle, .sectionTitle, .badge: .bold
-        case .bodyStrong, .secondaryStrong, .captionStrong: .semibold
+        case .bodyStrong, .button, .secondaryStrong, .captionStrong: .semibold
         case .body, .secondary, .caption: .regular
         }
     }
@@ -40,7 +43,7 @@ public enum WPTextStyle: String, CaseIterable, Sendable {
         case .screenTitle: .largeTitle
         case .cardTitle: .title
         case .sectionTitle: .title2
-        case .body, .bodyStrong: .body
+        case .body, .bodyStrong, .button: .body
         case .secondary, .secondaryStrong: .subheadline
         case .caption, .captionStrong: .footnote
         case .badge: .caption
@@ -55,6 +58,7 @@ public extension View {
 }
 
 private struct WPTextModifier: ViewModifier {
+    @Environment(\.locale) private var locale
     @ScaledMetric private var size: CGFloat
     private let weight: Font.Weight
 
@@ -64,6 +68,13 @@ private struct WPTextModifier: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.font(.system(size: size, weight: weight))
+        content.font(font)
+    }
+
+    private var font: Font {
+        if locale.language.languageCode == .arabic, WPArabicFont.isRegistered {
+            return .custom(WPArabicFont.family, fixedSize: size).weight(weight)
+        }
+        return .system(size: size, weight: weight)
     }
 }

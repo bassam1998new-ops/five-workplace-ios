@@ -5,7 +5,7 @@ public struct WPIconButton: View {
     public enum Surface: Sendable {
         /// Floats above a page.
         case glass
-        /// Sits inside a sheet or a row. 36 pt to look at, 44 pt to touch.
+        /// Sits inside a sheet or a row. 40 pt to look at, 44 pt to touch.
         case quiet
     }
 
@@ -53,7 +53,7 @@ public struct WPIconButton: View {
                 .wpBarBackground(in: .circle, isInteractive: true)
         case .quiet:
             image(size: 14)
-                .frame(width: WPSize.smallButton, height: WPSize.smallButton)
+                .frame(width: WPSize.quietIconButton, height: WPSize.quietIconButton)
                 .background(WPColor.quiet.color, in: .circle)
                 .frame(width: WPSize.touch, height: WPSize.touch)
         }

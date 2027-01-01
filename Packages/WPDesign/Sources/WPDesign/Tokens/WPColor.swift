@@ -16,8 +16,10 @@ public enum WPColor: String, CaseIterable, Sendable {
     case line
     case main
     case onMain
-    /// Red as a fill and as a text colour.
+    /// Red as a fill.
     case danger
+    /// Red as words.
+    case dangerInk
     case onDanger
     case positive
     case switchOn
@@ -26,7 +28,9 @@ public enum WPColor: String, CaseIterable, Sendable {
     case mint
     case peach
     case sky
-    /// Text and icons on any of the five tints.
+    case lime
+    case cloud
+    /// Text and icons on any tint.
     case onTint
     case toast
     case onToast
@@ -53,6 +57,8 @@ public enum WPTint: String, CaseIterable, Sendable {
     case mint
     case peach
     case sky
+    case lime
+    case cloud
 
     public var fill: WPColor {
         switch self {
@@ -61,6 +67,8 @@ public enum WPTint: String, CaseIterable, Sendable {
         case .mint: .mint
         case .peach: .peach
         case .sky: .sky
+        case .lime: .lime
+        case .cloud: .cloud
         }
     }
 }

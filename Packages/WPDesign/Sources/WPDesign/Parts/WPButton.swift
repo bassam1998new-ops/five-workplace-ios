@@ -29,8 +29,10 @@ public struct WPButton: View {
     }
 
     public enum Size: Sendable {
+        /// The two answers of a decision card.
+        case big
         case regular
-        /// 36 pt to look at, 44 pt to touch.
+        /// 34 pt to look at, 44 pt to touch.
         case small
     }
 
@@ -78,7 +80,7 @@ public struct WPButton: View {
             }
             title.multilineTextAlignment(.center)
         }
-        .wpText(size == .regular ? .bodyStrong : .secondaryStrong)
+        .wpText(textStyle)
         .opacity(isLoading ? 0 : 1)
         .overlay {
             if isLoading {
@@ -86,14 +88,26 @@ public struct WPButton: View {
             }
         }
         .foregroundStyle(kind.text.color)
-        .padding(.horizontal, size == .regular ? WPSpace.page : WPSpace.large)
+        .padding(.horizontal, size == .small ? WPSpace.medium : WPSpace.large)
         .padding(.vertical, WPSpace.small)
         .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: visibleHeight)
         .background(kind.fill.color, in: .rect(cornerRadius: visibleHeight / 2, style: .continuous))
         .frame(minHeight: WPSize.touch)
     }
 
+    private var textStyle: WPTextStyle {
+        switch size {
+        case .big: .bodyStrong
+        case .regular: .button
+        case .small: .secondaryStrong
+        }
+    }
+
     private var visibleHeight: CGFloat {
-        size == .regular ? WPSize.button : WPSize.smallButton
+        switch size {
+        case .big: WPSize.bigButton
+        case .regular: WPSize.button
+        case .small: WPSize.smallButton
+        }
     }
 }

@@ -56,12 +56,10 @@ public struct WPDecisionCard<Picture: View>: View {
         .padding(WPSpace.page)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(tint.fill.color, in: .rect(cornerRadius: WPCorner.card, style: .continuous))
-        // The tint is light by day and night, so the buttons on it must stay in their day colours.
-        .environment(\.colorScheme, .light)
     }
 
     private var minimumTopHeight: CGFloat {
-        WPSize.deck - 2 * WPSpace.page - WPSpace.large - WPSize.button
+        WPSize.deck - 2 * WPSpace.page - WPSpace.large - WPSize.bigButton
     }
 
     private var top: some View {
@@ -103,7 +101,7 @@ public struct WPDecisionCard<Picture: View>: View {
     }
 
     private func button(_ decision: WPDecisionAction, kind: WPButton.Kind) -> some View {
-        WPButton(decision.title, kind: kind, fillsWidth: true) {
+        WPButton(decision.title, kind: kind, size: .big, fillsWidth: true) {
             // A swipe that began on a button must not also press it.
             if !isDeckSwiping { decision.action() }
         }
