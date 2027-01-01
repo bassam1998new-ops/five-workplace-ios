@@ -18,7 +18,7 @@ extension WPSamples {
 
     private static func chosen(_ label: Text, options: [WPSegment<Int>], value: Int) -> some View {
         WPSampleState(value) { selection in
-            WPPills(label, options: options, selection: selection)
+            WPSegments(label, options: options, selection: selection, style: .pills)
         }
     }
 }

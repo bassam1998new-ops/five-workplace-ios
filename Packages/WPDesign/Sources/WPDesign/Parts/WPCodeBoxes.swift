@@ -16,7 +16,7 @@ public struct WPCodeBoxes: View {
 
     public var body: some View {
         HStack(spacing: WPSpace.small) {
-            ForEach(0..<length, id: \.self) { place in
+            ForEach(0 ..< length, id: \.self) { place in
                 box(place)
             }
         }

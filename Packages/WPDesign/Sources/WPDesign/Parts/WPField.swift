@@ -43,7 +43,7 @@ public struct WPField: View {
             TextField(text: $text) { EmptyView() }
         case .long:
             TextField(text: $text, axis: .vertical) { EmptyView() }
-                .lineLimit(3...8)
+                .lineLimit(3 ... 8)
         case .secret:
             SecureField(text: $text) { EmptyView() }
         }
