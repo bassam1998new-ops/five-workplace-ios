@@ -125,7 +125,7 @@ public struct WPFace: View {
 
     private func dotColor(_ status: WPFaceStatus) -> WPColor {
         switch status {
-        case .available: .switchOn
+        case .available: .positive
         case .busy: .danger
         case .away: .mutedInk
         }

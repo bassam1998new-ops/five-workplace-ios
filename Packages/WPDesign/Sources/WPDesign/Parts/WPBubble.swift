@@ -194,7 +194,7 @@ public struct WPBubble: View {
         return layout {
             Text("Not sent", bundle: .module)
                 .wpText(.captionStrong)
-                .foregroundStyle(WPColor.dangerInk.color)
+                .foregroundStyle(WPColor.danger.color)
                 .accessibilityHidden(true)
             WPButton(Text("Try again", bundle: .module), kind: .quiet, size: .small, action: retry)
         }

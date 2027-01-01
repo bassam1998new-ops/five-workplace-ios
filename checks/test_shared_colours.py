@@ -22,9 +22,8 @@ class SharedColoursTest(unittest.TestCase):
     def test_a_missing_colour_fails(self):
         self.assertEqual(check.problems_in(THEME, {"sky": "#C3D9F1"}), [f"{check.THEME}: sky is missing"])
 
-    def test_night_values_are_this_apps_own(self):
-        theme = THEME + "var night:\ncase .butter: WPColorValue(hex: 0x6A5216)"
-        self.assertEqual(check.problems_in(theme, {"butter": "#F6D06A"}), [])
+    def test_a_colour_this_app_does_not_use_may_be_missing(self):
+        self.assertEqual(check.problems_in(THEME, {"lime": "#D5E39C"}), [])
 
 
 if __name__ == "__main__":
