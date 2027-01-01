@@ -103,6 +103,23 @@
         }
       }
     },
+    "Locked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مغلقة"
+          }
+        }
+      }
+    },
     "Needs you" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -154,6 +171,23 @@
         }
       }
     },
+    "Not ticked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not ticked"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير محدد"
+          }
+        }
+      }
+    },
     "Reply to %@: %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -201,6 +235,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ الإرسال"
+          }
+        }
+      }
+    },
+    "Ticked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ticked"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محدد"
           }
         }
       }

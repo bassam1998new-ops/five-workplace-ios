@@ -67,6 +67,7 @@ public enum WPSpace {
     /// Side margin of a page.
     public static let page: CGFloat = 20
     public static let section: CGFloat = 34
+    public static let pillGap: CGFloat = 6
 }
 
 public enum WPOpacity {
@@ -77,6 +78,7 @@ public enum WPOpacity {
 
 public enum WPCorner {
     public static let icon: CGFloat = 10
+    public static let tickBox: CGFloat = 9
     public static let bubble: CGFloat = 21
     public static let group: CGFloat = 26
     public static let card: CGFloat = 34
@@ -96,5 +98,13 @@ public enum WPSize {
     public static let deck: CGFloat = 376
     public static let logo: CGFloat = 34
     public static let edge: CGFloat = 1.5
+    public static let tickBox: CGFloat = 26
+    /// The line of an empty tick box or round mark.
+    public static let mark: CGFloat = 2.5
+    /// The ring of a chosen round mark.
+    public static let chosenMark: CGFloat = 7
+    public static let radio: CGFloat = 22
+    public static let pill: CGFloat = 36
+    public static let optionRow: CGFloat = 70
     public static let bubbleWidth: CGFloat = 284
 }
