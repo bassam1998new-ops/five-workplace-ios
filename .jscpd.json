@@ -1,0 +1,9 @@
+{
+  "minTokens": 50,
+  "minLines": 5,
+  "mode": "mild",
+  "threshold": 0,
+  "format": ["swift"],
+  "ignore": ["**/.build/**", "**/Package.swift", "**/Tests/**"],
+  "reporters": ["console"]
+}

@@ -1,0 +1,2 @@
+// swiftlint:disable:next force_unwrapping
+let a = b! // swiftlint:disable:this force_unwrapping

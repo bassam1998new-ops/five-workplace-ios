@@ -5,6 +5,7 @@
 - comments that do not say why (the same list as the web repo)
 - colours, sizes and text styles typed in a page instead of named in WPDesign
 - text without an English and an Arabic translation
+- a tab that uses another tab, and a lint rule switched off without a reason
 
 Each pattern is written so that this file does not match itself.
 """
@@ -49,6 +50,10 @@ PAGE_VALUES = [
                    r"\s*-?\d*\.?\d*[1-9]"),
     ("typed size", r"\.padding\([^)]*\d"),
 ]
+# The app puts the packages together; a package itself knows only the design.
+OTHER_PACKAGE = (r"^\s*(?:@\w+\s+)*(?:(?:public|internal|private)\s+)?import\s+(?:\w+\s+)?(WP\w+)"
+                 r"|\.package\(path:\s*\"\.\./(WP\w+)")
+LINT_OFF = r"//\s*swiftlint:disable(?!.*\s-\s+\w+)"
 LITERAL = r'\bText\(\s*"((?:[^"\\]|\\.)*)"'
 PLACEHOLDER = r"%(?:\d+\$)?(?:lld|@|lf|d)"
 
@@ -57,6 +62,13 @@ def comment_of(line):
     """The text of a plain comment. Doc comments describe an interface and are not judged."""
     found = re.match(r"^(?:[^\"]|\"(?:[^\"\\]|\\.)*\")*?(?<![:/])//(?!/)\s?(.*)$", line)
     return found.group(1).strip() if found else None
+
+
+def foreign_package(path, line):
+    """Whether a line of a package uses a package other than itself and the design."""
+    found = re.search(OTHER_PACKAGE, line)
+    own = module_of(path).removeprefix("Packages/")
+    return path.startswith("Packages/") and found and (found.group(1) or found.group(2)) not in {own, "WPDesign"}
 
 
 def check_text(path, text):
@@ -68,6 +80,10 @@ def check_text(path, text):
         patterns = patterns + PAGE_VALUES
     for number, line in enumerate(text.splitlines(), 1):
         findings += [(number, rule, line.strip()) for rule, pattern in patterns if re.search(pattern, line)]
+        if is_swift and foreign_package(path, line):
+            findings.append((number, "tab uses another tab", line.strip()))
+        if is_swift and re.search(LINT_OFF, line):
+            findings.append((number, "lint off without a reason", line.strip()))
         comment = comment_of(line) if is_swift else None
         if comment and not comment.startswith(("swift-tools-version", "swiftlint:disable")):
             findings += [(number, rule, line.strip()) for rule, pattern in COMMENTS if re.search(pattern, comment)]
