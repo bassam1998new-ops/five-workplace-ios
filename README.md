@@ -23,7 +23,7 @@ xcodebuild test -project FiveWorkplace.xcodeproj -scheme FiveWorkplace \
 | `FiveWorkplace/` | The app target: start, opening screen, texts |
 | `Packages/WPDesign/` | Named values, parts, samples of the parts |
 | `Packages/WPShell/` | Tabs, moving between pages, sheets, offline sign |
-| `Packages/WPToday/`, `WPOffice/`, `WPChat/`, `WPWork/` | One tab each |
+| `Packages/WPNow/`, `WPOffice/`, `WPChat/`, `WPWork/`, `WPAgents/` | One tab each |
 | `FiveWorkplaceTests/` | Picture tests and set-up tests |
 | `FiveWorkplaceUITests/` | Tests that open the app |
 | `checks/` | Rules that the Swift tools do not have |

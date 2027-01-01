@@ -35,6 +35,8 @@ private struct WPToastModifier: ViewModifier {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var toast: WPToast?
+    /// The share of the toast's time that is left, drawn as a line.
+    @State private var remaining = 1.0
 
     func body(content: Content) -> some View {
         content
@@ -45,7 +47,7 @@ private struct WPToastModifier: ViewModifier {
     private var shown: some View {
         ZStack {
             if let toast {
-                WPToastView(toast: toast) { undo(toast) }
+                WPToastView(toast: toast, remaining: remaining) { undo(toast) }
                     .id(toast.id)
                     .transition(.wpArrive(from: .bottom, reduceMotion: reduceMotion))
             }
@@ -64,6 +66,10 @@ private struct WPToastModifier: ViewModifier {
     private func runClock() async {
         guard let current = toast else { return }
         AccessibilityNotification.Announcement(current.text).post()
+        remaining = 1
+        withAnimation(.linear(duration: current.lifetime(voiceOver: voiceOver) / .seconds(1))) {
+            remaining = 0
+        }
         do {
             try await Task.sleep(for: current.lifetime(voiceOver: voiceOver))
         } catch {
@@ -76,38 +82,60 @@ private struct WPToastModifier: ViewModifier {
     }
 }
 
-/// The look of a toast, without its clock.
+/// The look of a toast, without its clock. A toast that can be undone shows the time left for that.
 struct WPToastView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     let toast: WPToast
+    var remaining = 0.7
     let onUndo: () -> Void
 
     var body: some View {
         let layout = textSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: WPSpace.tiny))
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: WPSpace.small))
             : AnyLayout(HStackLayout(spacing: WPSpace.medium))
-        layout {
-            Text(verbatim: toast.text)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(spacing: WPSpace.small) {
+            layout {
+                Text(verbatim: toast.text)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if toast.undo != nil {
+                    undoButton
+                }
+            }
+            .frame(minHeight: WPSize.touch)
             if toast.undo != nil {
-                undoButton
+                timeLeft
             }
         }
         .wpText(.secondaryStrong)
         .foregroundStyle(WPColor.onToast.color)
         .padding(.horizontal, WPSpace.page)
-        .padding(.vertical, WPSpace.tiny)
-        .frame(minHeight: WPSize.toast)
-        .background(WPColor.toast.color, in: .rect(cornerRadius: WPSize.toast / 2, style: .continuous))
+        .padding(.vertical, WPSpace.small)
+        .background(WPColor.toast.color, in: .rect(cornerRadius: WPCorner.toast, style: .continuous))
     }
 
     private var undoButton: some View {
         Button(action: onUndo) {
             Text("Undo", bundle: .module)
-                .foregroundStyle(WPColor.toastAction.color)
+                .foregroundStyle(WPColor.tagInk.color)
+                .padding(.horizontal, WPSpace.medium)
+                .frame(minHeight: WPSize.smallButton)
+                .background(WPColor.toastAction.color, in: .capsule)
                 .frame(minWidth: WPSize.touch, minHeight: WPSize.touch)
         }
         .buttonStyle(WPPressStyle())
+    }
+
+    private var timeLeft: some View {
+        Capsule()
+            .fill(WPColor.onToast.color.opacity(0.26))
+            .overlay {
+                Capsule()
+                    .fill(WPColor.onToast.color)
+                    .scaleEffect(x: remaining, anchor: .leading)
+            }
+            .frame(height: WPSize.progress)
+            .accessibilityHidden(true)
     }
 }

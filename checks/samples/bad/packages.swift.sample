@@ -2,4 +2,4 @@ import WPWork
 @testable import WPOffice
 public import WPShell
 import struct WPWork.Task
-    dependencies: [.package(path: "../WPToday")],
+    dependencies: [.package(path: "../WPNow")],

@@ -32,16 +32,6 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "WPDesignTests"
-               BuildableName = "WPDesignTests"
-               BlueprintName = "WPDesignTests"
-               ReferencedContainer = "container:Packages/WPDesign">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
                BlueprintIdentifier = "F5A000000000000000000026"
                BuildableName = "FiveWorkplaceTests.xctest"
                BlueprintName = "FiveWorkplaceTests"

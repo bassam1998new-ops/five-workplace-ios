@@ -11,21 +11,56 @@ public struct WPSegment<Value: Hashable> {
     }
 }
 
-/// A quiet track with a sliding piece under the chosen option. The options stack at accessibility text sizes.
+/// A few short choices side by side. The options stack at accessibility text sizes.
 public struct WPSegments<Value: Hashable>: View {
+    public enum Style: Sendable {
+        /// A quiet track with a sliding piece under the chosen option.
+        case track
+        /// Separate pills, such as days. The chosen one is filled.
+        case pills
+    }
+
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Namespace private var namespace
     private let label: Text
     private let options: [WPSegment<Value>]
     @Binding private var selection: Value
+    private let style: Style
 
-    public init(_ label: Text, options: [WPSegment<Value>], selection: Binding<Value>) {
+    public init(_ label: Text, options: [WPSegment<Value>], selection: Binding<Value>, style: Style = .track) {
+        self.style = style
         self.label = label
         self.options = options
         _selection = selection
     }
 
     public var body: some View {
+        choices
+            .sensoryFeedback(.selection, trigger: selection)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(label)
+    }
+
+    @ViewBuilder
+    private var choices: some View {
+        switch style {
+        case .track: track
+        case .pills: pills
+        }
+    }
+
+    private var pills: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: WPSpace.pillGap))
+        return layout {
+            ForEach(options, id: \.value) { option in
+                filledPill(option)
+            }
+        }
+    }
+
+    private var track: some View {
         layout {
             ForEach(options, id: \.value) { option in
                 segment(option)
@@ -40,9 +75,6 @@ public struct WPSegments<Value: Hashable>: View {
                 .padding(.vertical, trackInset)
         }
         .wpAnimation(.move, value: selection)
-        .sensoryFeedback(.selection, trigger: selection)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(label)
     }
 
     private var layout: AnyLayout {
@@ -88,5 +120,30 @@ public struct WPSegments<Value: Hashable>: View {
             .shadow(radius: 3, y: 1)
             .matchedGeometryEffect(id: "pill", in: namespace)
             .padding(.vertical, trackInset + pillGap)
+    }
+
+    private func filledPill(_ option: WPSegment<Value>) -> some View {
+        let isSelected = option.value == selection
+        let shape = RoundedRectangle(cornerRadius: WPSize.pill / 2, style: .continuous)
+        return Button {
+            selection = option.value
+        } label: {
+            option.title
+                .wpText(.secondaryStrong)
+                .foregroundStyle(isSelected ? WPColor.onMain.color : WPColor.ink.color)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, WPSpace.large)
+                .padding(.vertical, WPSpace.small)
+                .frame(minHeight: WPSize.pill)
+                .background(isSelected ? WPColor.main.color : WPColor.card.color, in: shape)
+                .overlay {
+                    if !isSelected {
+                        shape.strokeBorder(WPColor.line.color, lineWidth: 1)
+                    }
+                }
+                .frame(minHeight: WPSize.touch)
+        }
+        .buttonStyle(WPPressStyle())
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

@@ -15,13 +15,14 @@ struct WPPressStyle: ButtonStyle {
         let isPressed = configuration.isPressed || showsPressed
         configuration.label
             .scaleEffect(isPressed && !reduceMotion ? 0.95 : 1)
+            .compositingGroup()
             .opacity(opacity(isPressed: isPressed))
             .contentShape(.rect)
             .wpAnimation(.press, value: isPressed)
     }
 
     private func opacity(isPressed: Bool) -> Double {
-        if !isEnabled { return 0.4 }
-        return isPressed ? 0.75 : 1
+        if !isEnabled { return WPOpacity.off }
+        return isPressed ? WPOpacity.pressed : 1
     }
 }
