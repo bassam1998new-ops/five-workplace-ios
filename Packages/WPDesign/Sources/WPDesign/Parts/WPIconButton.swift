@@ -68,10 +68,14 @@ public struct WPIconButton: View {
 }
 
 /// A small red number. Shows nothing at zero, and "99+" above 99.
-struct WPBadge: View {
-    let number: Int
+public struct WPBadge: View {
+    private let number: Int
 
-    var body: some View {
+    public init(number: Int) {
+        self.number = number
+    }
+
+    public var body: some View {
         if number > 0 {
             Text(verbatim: number > 99 ? "99+" : "\(number)")
                 .font(.system(size: 12, weight: .bold))

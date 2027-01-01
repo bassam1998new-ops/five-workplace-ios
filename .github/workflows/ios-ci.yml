@@ -75,12 +75,14 @@ jobs:
           # When the Swift compiler itself stops, these lines name the function it was working on.
           grep -nE "^[0-9]+\.[[:space:]]|While (emitting|evaluating|running|silgen)|Assertion|LLVM ERROR" build-release.log | cut -c1-600 | head -40
           tail -40 build-release.log | cut -c1-400
-      # The app's scheme does not run a package's own tests, so the design package runs them here.
-      - name: Design package tests
-        working-directory: Packages/WPDesign
+      # The app's scheme does not run a package's own tests, so the packages that have some run them here.
+      - name: Package tests
         run: |
           set -o pipefail
-          xcodebuild test -scheme WPDesign -destination "$SIMULATOR" | xcbeautify --renderer github-actions
+          for package in WPDesign WPShell; do
+            (cd "Packages/$package" && xcodebuild test -scheme "$package" -destination "$SIMULATOR" \
+              | xcbeautify --renderer github-actions)
+          done
       - name: Unit, picture and screen tests
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
