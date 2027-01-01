@@ -56,8 +56,6 @@ public struct WPDecisionCard<Picture: View>: View {
         .padding(WPSpace.page)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(tint.fill.color, in: .rect(cornerRadius: WPCorner.card, style: .continuous))
-        // The tint is light by day and night, so the buttons on it must stay in their day colours.
-        .environment(\.colorScheme, .light)
     }
 
     private var minimumTopHeight: CGFloat {
