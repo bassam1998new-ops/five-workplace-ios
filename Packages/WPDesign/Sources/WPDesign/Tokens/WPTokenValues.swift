@@ -84,5 +84,6 @@ public enum WPSize {
     public static let rowIcon: CGFloat = 30
     public static let toast: CGFloat = 50
     public static let deck: CGFloat = 310
+    public static let logo: CGFloat = 34
     public static let bubbleWidth: CGFloat = 284
 }
