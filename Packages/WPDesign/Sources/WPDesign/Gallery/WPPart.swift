@@ -19,6 +19,8 @@ public enum WPPart: String, CaseIterable, Identifiable, Sendable {
     case notice
     case dropZone
     case faceStack
+    case dayPicker
+    case timePicker
     case face
     case ring
     case decisionCard
@@ -52,6 +54,8 @@ public enum WPPart: String, CaseIterable, Identifiable, Sendable {
         case .notice: WPSamples.notice(language)
         case .dropZone: WPSamples.dropZone(language)
         case .faceStack: WPSamples.faceStack(language)
+        case .dayPicker: WPSamples.dayPicker(language)
+        case .timePicker: WPSamples.timePicker(language)
         case .face: WPSamples.face(language)
         case .ring: WPSamples.ring(language)
         case .decisionCard: WPSamples.decisionCard(language)

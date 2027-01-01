@@ -88,6 +88,7 @@ public enum WPOpacity {
 public enum WPCorner {
     public static let icon: CGFloat = 10
     public static let tickBox: CGFloat = 9
+    public static let day: CGFloat = 14
     public static let field: CGFloat = 16
     public static let codeBox: CGFloat = 20
     public static let notice: CGFloat = 20
