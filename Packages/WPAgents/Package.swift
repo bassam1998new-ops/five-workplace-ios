@@ -3,11 +3,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "WPToday",
+    name: "WPAgents",
     defaultLocalization: "en",
     platforms: [.iOS(.v17)],
-    products: [.library(name: "WPToday", targets: ["WPToday"])],
+    products: [.library(name: "WPAgents", targets: ["WPAgents"])],
     dependencies: [.package(path: "../WPDesign")],
-    targets: [.target(name: "WPToday", dependencies: ["WPDesign"])],
+    targets: [.target(name: "WPAgents", dependencies: ["WPDesign"])],
     swiftLanguageModes: [.v6]
 )

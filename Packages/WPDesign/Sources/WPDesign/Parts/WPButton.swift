@@ -95,6 +95,8 @@ public struct WPButton: View {
                 shape.strokeBorder(WPColor.edge.color, lineWidth: WPSize.edge)
             }
         }
+        // Fades as one layer, so the words stay as bright as in the design.
+        .compositingGroup()
         .opacity(isLoading ? WPOpacity.off : 1)
         .frame(minHeight: WPSize.touch)
     }

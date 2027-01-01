@@ -18,8 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXT_FILES = {".swift", ".py", ".sh", ".yml", ".yaml", ".xcstrings", ".plist"}
-PAGE_FOLDERS = ("FiveWorkplace/", "Packages/WPShell/", "Packages/WPToday/", "Packages/WPOffice/",
-                "Packages/WPChat/", "Packages/WPWork/")
+PAGE_FOLDERS = ("FiveWorkplace/", "Packages/WPShell/", "Packages/WPNow/", "Packages/WPOffice/",
+                "Packages/WPChat/", "Packages/WPWork/",
+                "Packages/WPAgents/")
 
 UNFINISHED = [
     ("marker", r"\b(?:[T]ODO|[F]IXME|[X]XX|[H]ACK)\b"),

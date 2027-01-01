@@ -15,6 +15,7 @@ struct WPPressStyle: ButtonStyle {
         let isPressed = configuration.isPressed || showsPressed
         configuration.label
             .scaleEffect(isPressed && !reduceMotion ? 0.95 : 1)
+            .compositingGroup()
             .opacity(opacity(isPressed: isPressed))
             .contentShape(.rect)
             .wpAnimation(.press, value: isPressed)
