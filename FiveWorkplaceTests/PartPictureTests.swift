@@ -1,3 +1,4 @@
+@testable import FiveWorkplace
 import SnapshotTesting
 import SwiftUI
 import WPDesign
@@ -39,6 +40,22 @@ final class PartPictureTests: XCTestCase {
 
     func testBarsWithReducedTransparency() {
         comparePictures(PictureLook(name: "en-solid", bars: .solid), of: [.iconButton])
+    }
+
+    func testOpeningScreen() {
+        let looks = [
+            PictureLook(name: "en-day"),
+            PictureLook(name: "ar-night", language: .arabic, isNight: true)
+        ]
+        for look in looks {
+            let screen = UIHostingController(rootView: OpeningView().environment(\.locale, look.language.locale))
+            assertSnapshot(
+                of: screen,
+                as: .image(on: .iPhone13Pro, precision: 0.995, perceptualPrecision: 0.98, traits: look.traits),
+                named: look.name,
+                testName: "openingScreen"
+            )
+        }
     }
 
     private func comparePictures(_ look: PictureLook, of parts: [WPPart] = WPPart.allCases) {
