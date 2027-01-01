@@ -39,6 +39,8 @@ public struct WPDayPicker: View {
                 header
                 grid
             }
+            // Seven columns hold two digits only up to this size, as in the system calendar.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
         .sensoryFeedback(.selection, trigger: chosen)
     }

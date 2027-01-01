@@ -8,6 +8,7 @@ struct WPPickerCard<Content: View>: View {
     let cancel: () -> Void
     let set: () -> Void
     @ViewBuilder let content: Content
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: WPSpace.medium) {
@@ -24,7 +25,10 @@ struct WPPickerCard<Content: View>: View {
             }
             .padding(.horizontal, WPSpace.small)
             content
-            HStack(spacing: WPSpace.small) {
+            let buttons = textSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: WPSpace.small))
+                : AnyLayout(HStackLayout(spacing: WPSpace.small))
+            buttons {
                 WPButton(Text("Cancel", bundle: .module), kind: .quiet, fillsWidth: true, action: cancel)
                 WPButton(Text("Set", bundle: .module), fillsWidth: true, action: set)
                     .disabled(!canSet)
