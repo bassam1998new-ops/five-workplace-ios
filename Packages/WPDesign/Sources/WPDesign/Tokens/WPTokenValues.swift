@@ -11,6 +11,7 @@ public extension WPColor {
         case .quietOnTint: WPColorValue(hex: 0xFFFFFF, opacity: 0.53)
         case .ink, .onTint: WPColorValue(hex: 0x1A1A17)
         case .mutedInk: WPColorValue(hex: 0x6B6A63)
+        case .accent: WPColorValue(hex: 0x5146C7)
         case .line: WPColorValue(hex: 0x111111, opacity: 0.07)
         case .edge: WPColorValue(hex: 0x3C3C43, opacity: 0.15)
         case .main: WPColorValue(hex: 0x121211)
@@ -44,6 +45,7 @@ public extension WPColor {
         case .quietOnTint: WPColorValue(hex: 0x000000, opacity: 0.27)
         case .ink: WPColorValue(hex: 0xF1F0EA)
         case .mutedInk: WPColorValue(hex: 0xA3A19B)
+        case .accent: WPColorValue(hex: 0xB4ABFF)
         case .line: WPColorValue(hex: 0xFFFFFF, opacity: 0.13)
         case .edge: WPColorValue(hex: 0x545458, opacity: 0.6)
         case .main: WPColorValue(hex: 0xF4F3EE)
@@ -88,6 +90,7 @@ public enum WPOpacity {
 public enum WPCorner {
     public static let icon: CGFloat = 10
     public static let tickBox: CGFloat = 9
+    public static let day: CGFloat = 14
     public static let field: CGFloat = 16
     public static let codeBox: CGFloat = 20
     public static let notice: CGFloat = 20
@@ -124,6 +127,11 @@ public enum WPSize {
     public static let focus: CGFloat = 2
     public static let codeBox: CGFloat = 54
     public static let tag: CGFloat = 24
+    public static let tabIcon: CGFloat = 29
+    public static let tabItem: CGFloat = 50
+    public static let tabBar: CGFloat = 58
+    public static let dina: CGFloat = 62
+    public static let liveLine: CGFloat = 60
     public static let dropZone: CGFloat = 130
     public static let dropSlot: CGFloat = 74
     public static let progress: CGFloat = 14

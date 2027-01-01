@@ -13,6 +13,8 @@ public enum WPColor: String, CaseIterable, Sendable {
     case quietOnTint
     case ink
     case mutedInk
+    /// The chosen place in the bar.
+    case accent
     case line
     /// The edge of an outline button.
     case edge
