@@ -28,7 +28,8 @@ The rules are in the web repo, `the-five-workplace`, which has the same owner as
 
 | Check | What fails it | Run it yourself |
 | --- | --- | --- |
-| `rules` | Unfinished work, comments that do not say why, values typed in a page, missing Arabic or English | `python3 checks/test_rules.py && python3 checks/rules.py` |
+| `rules` | Unfinished work, comments that do not say why, values typed in a page, missing Arabic or English, a tab that uses another tab, a lint rule switched off without a reason (`// swiftlint:disable:next rule - why`) | `python3 checks/test_rules.py && python3 checks/rules.py` |
+| `rules` | A block copied within the app's code ([jscpd](.jscpd.json)) | `python3 checks/copied_code.py` |
 | `rules` | A soft brand colour differs from [the one all apps share](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/phone-apps.md#one-set-of-brand-colours) | `python3 checks/test_shared_colours.py && python3 checks/shared_colours.py` |
 | `lint` | SwiftFormat, SwiftLint (strict) | `swiftformat --lint .` and `swiftlint lint --strict` |
 | `test` | The release build, unit tests, picture tests, screen tests | see [README.md](README.md) |
