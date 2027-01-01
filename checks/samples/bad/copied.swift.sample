@@ -1,0 +1,7 @@
+func summary(of names: [String]) -> String {
+    let kept = names.filter { !$0.isEmpty }.map { $0.lowercased() }.sorted()
+    guard let first = kept.first, let last = kept.last else { return "" }
+    let middle = kept.dropFirst().dropLast().joined(separator: ", ")
+    let count = String(kept.count)
+    return [first, middle, last, count].joined(separator: " / ")
+}
