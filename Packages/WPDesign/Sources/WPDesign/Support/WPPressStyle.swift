@@ -21,7 +21,7 @@ struct WPPressStyle: ButtonStyle {
     }
 
     private func opacity(isPressed: Bool) -> Double {
-        if !isEnabled { return 0.4 }
-        return isPressed ? 0.75 : 1
+        if !isEnabled { return WPOpacity.off }
+        return isPressed ? WPOpacity.pressed : 1
     }
 }

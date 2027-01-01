@@ -12,6 +12,7 @@ public extension WPColor {
         case .ink, .onTint: WPColorValue(hex: 0x1A1A17)
         case .mutedInk: WPColorValue(hex: 0x6B6A63)
         case .line: WPColorValue(hex: 0x111111, opacity: 0.07)
+        case .edge: WPColorValue(hex: 0x3C3C43, opacity: 0.15)
         case .main: WPColorValue(hex: 0x121211)
         case .toast: WPColorValue(hex: 0x2C2C29)
         case .onMain, .onDanger, .onToast: WPColorValue(hex: 0xFFFFFF)
@@ -38,6 +39,7 @@ public extension WPColor {
         case .ink: WPColorValue(hex: 0xF1F0EA)
         case .mutedInk: WPColorValue(hex: 0xA3A19B)
         case .line: WPColorValue(hex: 0xFFFFFF, opacity: 0.13)
+        case .edge: WPColorValue(hex: 0x545458, opacity: 0.6)
         case .main: WPColorValue(hex: 0xF4F3EE)
         case .onMain: WPColorValue(hex: 0x121211)
         case .onDanger: WPColorValue(hex: 0x2A0D0A)
@@ -67,6 +69,12 @@ public enum WPSpace {
     public static let section: CGFloat = 34
 }
 
+public enum WPOpacity {
+    /// A part that is off or still working.
+    public static let off = 0.42
+    public static let pressed = 0.75
+}
+
 public enum WPCorner {
     public static let icon: CGFloat = 10
     public static let bubble: CGFloat = 21
@@ -87,5 +95,6 @@ public enum WPSize {
     public static let toast: CGFloat = 50
     public static let deck: CGFloat = 376
     public static let logo: CGFloat = 34
+    public static let edge: CGFloat = 1.5
     public static let bubbleWidth: CGFloat = 284
 }

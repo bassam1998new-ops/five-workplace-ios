@@ -1,19 +1,23 @@
 import SwiftUI
 
-/// The app's button: main, quiet or danger.
+/// The app's button: main, quiet, outline or danger.
+/// While it is working the page passes the words for that, such as "Saving…", and the button fades.
 public struct WPButton: View {
     public enum Kind: CaseIterable, Sendable {
         case main
         case quiet
         /// A quiet button that lies on a tint, for example on a decision card.
         case quietOnTint
+        /// Only an edge, for the least important answer.
+        case outline
         case danger
 
-        var fill: WPColor {
+        var fill: WPColor? {
             switch self {
             case .main: .main
             case .quiet: .quiet
             case .quietOnTint: .quietOnTint
+            case .outline: nil
             case .danger: .danger
             }
         }
@@ -21,7 +25,7 @@ public struct WPButton: View {
         var text: WPColor {
             switch self {
             case .main: .onMain
-            case .quiet: .ink
+            case .quiet, .outline: .ink
             case .quietOnTint: .onTint
             case .danger: .onDanger
             }
@@ -81,18 +85,22 @@ public struct WPButton: View {
             title.multilineTextAlignment(.center)
         }
         .wpText(textStyle)
-        .opacity(isLoading ? 0 : 1)
-        .overlay {
-            if isLoading {
-                ProgressView().tint(kind.text.color)
-            }
-        }
         .foregroundStyle(kind.text.color)
         .padding(.horizontal, size == .small ? WPSpace.medium : WPSpace.large)
         .padding(.vertical, WPSpace.small)
         .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: visibleHeight)
-        .background(kind.fill.color, in: .rect(cornerRadius: visibleHeight / 2, style: .continuous))
+        .background(kind.fill?.color ?? .clear, in: shape)
+        .overlay {
+            if kind == .outline {
+                shape.strokeBorder(WPColor.edge.color, lineWidth: WPSize.edge)
+            }
+        }
+        .opacity(isLoading ? WPOpacity.off : 1)
         .frame(minHeight: WPSize.touch)
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: visibleHeight / 2, style: .continuous)
     }
 
     private var textStyle: WPTextStyle {

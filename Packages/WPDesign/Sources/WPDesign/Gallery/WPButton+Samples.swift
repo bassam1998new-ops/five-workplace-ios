@@ -8,9 +8,12 @@ extension WPSamples {
             "Send the careers page back with my notes",
             "إعادة صفحة الوظائف مع ملاحظاتي"
         )
+        let saving = language.text("Saving…", "جارٍ الحفظ…")
+        let again = language.text("Try again", "إعادة المحاولة")
         return [
             WPPartSample("main") { WPButton(title) {} },
             WPPartSample("quiet") { WPButton(title, kind: .quiet) {} },
+            WPPartSample("outline") { WPButton(title, kind: .outline) {} },
             WPPartSample("danger") { WPButton(title, kind: .danger) {} },
             WPPartSample("quietOnTint") {
                 WPButton(title, kind: .quietOnTint) {}
@@ -23,7 +26,8 @@ extension WPSamples {
             WPPartSample("wide") { WPButton(title, fillsWidth: true) {} },
             WPPartSample("pressed") { WPButton(title) {}.environment(\.wpShowsPressed, true) },
             WPPartSample("off") { WPButton(title) {}.disabled(true) },
-            WPPartSample("loading") { WPButton(title, isLoading: true) {} },
+            WPPartSample("loading") { WPButton(saving, isLoading: true) {} },
+            WPPartSample("wrong") { WPButton(again, systemImage: "exclamationmark") {} },
             WPPartSample("long") { WPButton(long, fillsWidth: true) {} }
         ]
     }

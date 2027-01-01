@@ -14,6 +14,8 @@ public enum WPColor: String, CaseIterable, Sendable {
     case ink
     case mutedInk
     case line
+    /// The edge of an outline button.
+    case edge
     case main
     case onMain
     /// Red as a fill.
