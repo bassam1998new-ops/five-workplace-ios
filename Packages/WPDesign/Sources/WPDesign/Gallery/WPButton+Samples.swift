@@ -19,6 +19,7 @@ extension WPSamples {
             },
             WPPartSample("icon") { WPButton(title, systemImage: "checkmark") {} },
             WPPartSample("small") { WPButton(title, size: .small) {} },
+            WPPartSample("big") { WPButton(title, size: .big) {} },
             WPPartSample("wide") { WPButton(title, fillsWidth: true) {} },
             WPPartSample("pressed") { WPButton(title) {}.environment(\.wpShowsPressed, true) },
             WPPartSample("off") { WPButton(title) {}.disabled(true) },

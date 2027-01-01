@@ -71,19 +71,21 @@ public enum WPCorner {
     public static let icon: CGFloat = 10
     public static let bubble: CGFloat = 21
     public static let group: CGFloat = 26
-    public static let card: CGFloat = 38
+    public static let card: CGFloat = 34
 }
 
 public enum WPSize {
     /// Smallest area a finger can hit reliably, from Apple's Human Interface Guidelines.
     public static let touch: CGFloat = 44
     public static let button: CGFloat = 50
-    public static let smallButton: CGFloat = 36
+    public static let bigButton: CGFloat = 52
+    public static let smallButton: CGFloat = 34
+    public static let quietIconButton: CGFloat = 40
     public static let segments: CGFloat = 40
-    public static let row: CGFloat = 62
-    public static let rowIcon: CGFloat = 30
+    public static let row: CGFloat = 58
+    public static let rowIcon: CGFloat = 40
     public static let toast: CGFloat = 50
-    public static let deck: CGFloat = 310
+    public static let deck: CGFloat = 376
     public static let logo: CGFloat = 34
     public static let bubbleWidth: CGFloat = 284
 }

@@ -103,10 +103,8 @@ public struct WPFace: View {
     }
 
     private func dot(_ status: WPFaceStatus) -> some View {
-        Image(systemName: dotSymbol(status))
-            .resizable()
-            .scaledToFit()
-            .foregroundStyle(dotColor(status).color)
+        Circle()
+            .fill(dotColor(status).color)
             .frame(width: size.dot, height: size.dot)
             .padding(2.5)
             .background(WPColor.page.color, in: .circle)
@@ -114,20 +112,11 @@ public struct WPFace: View {
             .accessibilityHidden(true)
     }
 
-    /// Each status has its own shape, so that colour is not the only sign.
-    private func dotSymbol(_ status: WPFaceStatus) -> String {
-        switch status {
-        case .available: "checkmark.circle.fill"
-        case .busy: "minus.circle.fill"
-        case .away: "moon.circle.fill"
-        }
-    }
-
     private func dotColor(_ status: WPFaceStatus) -> WPColor {
         switch status {
         case .available: .switchOn
         case .busy: .danger
-        case .away: .mutedInk
+        case .away: .butter
         }
     }
 
