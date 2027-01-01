@@ -55,6 +55,7 @@ public extension View {
 }
 
 private struct WPTextModifier: ViewModifier {
+    @Environment(\.locale) private var locale
     @ScaledMetric private var size: CGFloat
     private let weight: Font.Weight
 
@@ -64,6 +65,13 @@ private struct WPTextModifier: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.font(.system(size: size, weight: weight))
+        content.font(font)
+    }
+
+    private var font: Font {
+        if locale.language.languageCode == .arabic, WPArabicFont.isRegistered {
+            return .custom(WPArabicFont.family, fixedSize: size).weight(weight)
+        }
+        return .system(size: size, weight: weight)
     }
 }
